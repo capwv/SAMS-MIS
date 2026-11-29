@@ -28,7 +28,6 @@
   body{ font-family:'Cairo',sans-serif; background:var(--bg); color:var(--txt); margin:0;
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 
-  /* Background layers */
   #bgfx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.85; }
   .aurora{ position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
@@ -38,7 +37,6 @@
   }
   .wrap{ position:relative; z-index:10; min-height:100vh; display:flex; flex-direction:column; }
 
-  /* Top nav (sticky glass; no fixed descendants inside -> no containing-block bug) */
   .topnav{ position:sticky; top:0; z-index:40; border-bottom:1px solid transparent; transition:background .25s, border-color .25s; }
   .topnav.scrolled{ background:rgba(6,7,10,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-color:var(--line); }
   .brand-mark{ height:30px; width:auto; }
@@ -55,7 +53,6 @@
   .ghost-btn:hover{ background:var(--brand); border-color:var(--brand); color:#fff; transform:translateY(-1px); }
   .ghost-btn:active{ transform:translateY(0) scale(.98); }
 
-  /* Hero */
   .logo-hero{ filter:drop-shadow(0 18px 44px rgba(59,130,246,.28)); }
   .hero-pill{ display:inline-flex; align-items:center; gap:.5rem; padding:.4rem 1rem; border-radius:999px;
     background:rgba(59,130,246,.10); border:1px solid rgba(122,167,255,.32); color:var(--brand2);
@@ -67,7 +64,6 @@
   .feat{ display:flex; align-items:center; gap:.5rem; color:var(--mut); font-size:.8rem; font-weight:700; }
   .feat i{ color:var(--brand2); font-size:.85rem; }
 
-  /* Visit counter */
   .vc{ display:inline-flex; align-items:center; gap:.65rem; padding:.45rem 1rem .45rem .55rem; border-radius:999px;
     background:rgba(255,255,255,.04); border:1px solid var(--line2);
     box-shadow:0 0 0 1px rgba(59,130,246,.06), 0 12px 34px -14px rgba(59,130,246,.5); transition:opacity .4s, transform .4s; }
@@ -80,7 +76,6 @@
   .vc-lbl{ font-weight:700; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); line-height:1; }
   .vc-sep{ width:1px; height:18px; background:var(--line2); }
 
-  /* Search */
   .search-box{ position:relative; }
   .search-box input{ width:100%; height:52px; border-radius:16px; padding:0 3rem 0 3rem;
     background:rgba(255,255,255,.035); border:1px solid var(--line2); color:#fff;
@@ -98,13 +93,11 @@
   .search-clear:hover{ color:#fff; background:rgba(255,255,255,.07); }
   .search-box.has-q .search-clear{ display:flex; }
 
-  /* Section head */
   .sec-title{ font-size:1.35rem; font-weight:900; display:flex; align-items:center; gap:.7rem; }
   .sec-count{ font-size:.72rem; font-weight:800; color:var(--brand2); background:rgba(59,130,246,.12);
     border:1px solid rgba(122,167,255,.3); border-radius:999px; padding:.15rem .65rem; font-variant-numeric:tabular-nums; }
   .sec-line{ flex:1; height:1px; background:linear-gradient(to left, var(--line2), transparent); }
 
-  /* Subject cards */
   .subj-card{ --c:var(--brand2);
     position:relative; display:flex; flex-direction:column; gap:.8rem; width:100%; height:100%;
     text-align:right; cursor:pointer; padding:1.35rem; border-radius:var(--r-lg);
@@ -138,7 +131,6 @@
   .card-cta i{ transition:transform .22s; }
   .subj-card:hover .card-cta i{ transform:translateX(-4px); }
 
-  /* Continue banner */
   .continue-card{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:1rem;
     width:100%; padding:1rem 1.15rem; border-radius:var(--r-lg); cursor:pointer; text-align:right;
     background:linear-gradient(180deg, rgba(59,130,246,.10), rgba(59,130,246,.04));
@@ -149,11 +141,9 @@
     font-weight:800; font-size:.78rem; padding:.55rem 1.05rem; border-radius:12px; flex-shrink:0; transition:background .2s; }
   .continue-card:hover .play-btn{ background:#2f6fe0; }
 
-  /* Empty state */
   .empty-ico{ width:64px; height:64px; margin:0 auto 1rem; border-radius:18px; display:flex; align-items:center; justify-content:center;
     font-size:1.5rem; color:var(--mut); background:rgba(255,255,255,.04); border:1px solid var(--line); }
 
-  /* Reveal animation */
   .reveal{ opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease; transition-delay:var(--d,0s); }
   .reveal.in{ opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce){
@@ -161,7 +151,6 @@
     html{ scroll-behavior:auto; }
   }
 
-  /* Footer */
   .social{ width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:13px;
     background:rgba(255,255,255,.04); border:1px solid var(--line2); color:#cfd3dc; font-size:17px; transition:.2s; }
   .social:hover{ transform:translateY(-2px); color:#fff; }
@@ -169,7 +158,6 @@
   .social.li:hover{ background:#0a66c2; border-color:#0a66c2; }
   .social.gm:hover{ background:#ea4335; border-color:#ea4335; }
 
-  /* Viewer overlay */
   #viewer{ position:fixed; inset:0; z-index:100; background:var(--bg); display:none; flex-direction:column; height:100dvh; }
   #viewer.open{ display:flex; }
   #frame{ flex:1; width:100%; border:0; background:var(--bg); }
@@ -202,7 +190,7 @@
 <canvas id="bgfx" aria-hidden="true"></canvas>
 
 <div id="home" class="wrap">
-  <!-- Sticky top nav -->
+
   <nav class="topnav" id="topnav" aria-label="التنقل الرئيسي">
     <div class="max-w-6xl w-full mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -218,10 +206,9 @@
     </div>
   </nav>
 
-  <!-- Hero -->
   <header class="max-w-6xl w-full mx-auto px-4 pt-10 md:pt-14 pb-6 text-center">
     <img id="logoHero" alt="Infinity University Activity — IUA SAMS" class="logo-hero mx-auto w-48 sm:w-64 md:w-72 h-auto select-none" draggable="false">
-    
+
     <h1 class="hero-title mt-3" dir="ltr">MIS Summaries</h1>
     <p class="hero-sub mt-2">منصة المراجعة الشاملة — <b>ملخصات</b> و<b>بنوك أسئلة مشروحة</b> و<b>امتحانات تجريبية</b></p>
 
@@ -244,7 +231,6 @@
     </div>
   </header>
 
-  <!-- Subjects -->
   <main class="max-w-6xl w-full mx-auto px-4 pb-12 flex-grow">
     <div id="continueBox" class="hidden mb-6"></div>
 
@@ -262,7 +248,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="border-t py-8 px-4 text-center" style="border-color:var(--line);background:rgba(8,9,13,.85);padding-bottom:max(32px, env(safe-area-inset-bottom))">
     <div class="flex items-center justify-center gap-2 mb-4 opacity-90">
       <img id="logoMarkFoot" alt="" class="h-6 w-auto select-none" draggable="false">
@@ -276,7 +261,6 @@
   </footer>
 </div>
 
-<!-- Subject viewer overlay -->
 <div id="viewer" role="dialog" aria-modal="true" aria-label="عارض المادة">
   <div class="vbar px-3 pb-2 flex items-center justify-between gap-3">
     <button id="backBtn" class="back-btn">
@@ -334,7 +318,6 @@ $('logoHero').src = LOGO_FULL;
 $('logoMarkNav').src = LOGO_MARK;
 $('logoMarkFoot').src = LOGO_MARK;
 
-/* ---------- gzip payload: lazy per-subject decode (single file, ~4x smaller) ---------- */
 const siteCache = new Map();
 function getSite(id){
   if (siteCache.has(id)) return siteCache.get(id);
@@ -349,12 +332,11 @@ function getSite(id){
   siteCache.set(id, p);
   return p;
 }
-/* warm the cache on hover/focus so opening feels instant */
+
 function warm(id){ if (byId(id)) getSite(id).catch(()=>{}); }
 $('grid').addEventListener('pointerover', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
 $('grid').addEventListener('focusin', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
 
-/* ---------- grid ---------- */
 function renderGrid(list){
   $('grid').innerHTML = list.map((s, i) => `
     <button class="subj-card reveal" data-subj="${s.id}" style="--c:${s.color};--d:${Math.min(i*60,360)}ms" onclick="openSubject('${s.id}')">
@@ -375,7 +357,6 @@ function renderGrid(list){
   observeReveals();
 }
 
-/* ---------- continue banner ---------- */
 function renderContinue(){
   const s = byId(get()), box = $('continueBox');
   if (!s) { box.classList.add('hidden'); return; }
@@ -393,7 +374,6 @@ function renderContinue(){
     </button>`;
 }
 
-/* ---------- reveal on scroll ---------- */
 const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => {
   es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold:.08 }) : null;
@@ -401,7 +381,6 @@ function observeReveals(){
   document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 }
 
-/* ---------- viewer ---------- */
 let openToken = 0;
 function setLoading(on, msg){
   $('viewer').classList.toggle('loading', on);
@@ -424,7 +403,7 @@ async function openSubject(id, fromHash){
   setLoading(true, 'جاري فتح المادة…');
   try {
     const html = await getSite(id);
-    if (token !== openToken) return; // user moved on
+    if (token !== openToken) return;
     f.srcdoc = html;
     f.dataset.id = id;
   } catch(e) {
@@ -446,7 +425,6 @@ $('backBtn').onclick = () => closeSubject(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('viewer').classList.contains('open')) closeSubject(false); });
 window.addEventListener('hashchange', route);
 
-/* ---------- search ---------- */
 const searchBox = $('searchBox'), searchInput = $('search');
 function applySearch(){
   const q = searchInput.value.trim().toLowerCase();
@@ -458,7 +436,6 @@ function clearSearch(){ searchInput.value=''; applySearch(); searchInput.focus()
 $('searchClear').onclick = clearSearch;
 $('emptyClear').onclick = clearSearch;
 
-/* ---------- nav glass on scroll ---------- */
 const nav = $('topnav');
 const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
 addEventListener('scroll', onScroll, { passive:true }); onScroll();
@@ -466,7 +443,6 @@ addEventListener('scroll', onScroll, { passive:true }); onScroll();
 renderGrid(SUBJECTS); renderContinue(); route();
 const last = get(); if (last) warm(last);
 
-/* ---------- students counter ---------- */
 (function(){
   var STUDENTS = 150;
   var el = document.getElementById('vcNum'); if(!el) return;
@@ -478,7 +454,6 @@ const last = get(); if (last) warm(last);
   requestAnimationFrame(step);
 })();
 
-/* ---------- particle background ---------- */
 (function(){
   const cv = document.getElementById('bgfx'); if(!cv) return;
   const ctx = cv.getContext('2d');
@@ -546,7 +521,7 @@ const last = get(); if (last) warm(last);
   if (v) new MutationObserver(() => v.classList.contains('open') ? stop() : start()).observe(v,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-<script>/* standalone waw: Cairo draws a lone و like a Latin g next to Latin words, so render it with Noto Sans Arabic */
+<script>
 (function(){if(window.__waw)return;window.__waw=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&display=swap';document.head.appendChild(l);var st=document.createElement('style');st.textContent=".w{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif!important;font-weight:600}";document.head.appendChild(st)}catch(e){}
 var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1,INPUT:1};
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}
