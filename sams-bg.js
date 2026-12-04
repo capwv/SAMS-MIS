@@ -104,3 +104,19 @@ addEventListener('DOMContentLoaded',()=>{var e=document.querySelector('.hub-note
   if (document.body) boot();
   else document.addEventListener('DOMContentLoaded', boot);
 })();
+
+(function(){
+  if(window.__iuaCourse)return;window.__iuaCourse=1;
+  var R='https://capwv.github.io/SAMS-Hub/',d=document;
+  function boot(){
+    if(!d.body||d.querySelector('.iua-top')||d.querySelector('.hub-shell'))return;
+    var l=d.createElement('link');l.rel='stylesheet';l.href=R+'assets/iua-course.css?v=2';d.head.appendChild(l);
+    var t=d.createElement('header');t.className='iua-top';
+    t.innerHTML='<a class="iua-brand" href="'+R+'" aria-label="SAMS Hub"><img src="'+R+'assets/iua-mark.png" alt="" width="52" height="30"><span dir="ltr">SAMS Hub</span></a>'+
+      '<nav class="iua-links" aria-label="التنقل الرئيسي"><a href="'+R+'">الرئيسية</a><a href="'+R+'compass.html">التخصصات</a><a href="'+R+'roadmaps.html">المسارات</a><a href="'+R+'opportunities.html">الفرص</a><a href="'+R+'remote-jobs.html">وظايف ريموت</a></nav>'+
+      '<a class="iua-fam" href="https://infinity-team-1-iua.github.io/IUA-SAMS/" target="_blank" rel="noopener">أسرة IUA ↗</a>'+
+      '<a class="iua-back" href="'+R+'">رجوع للمنصة الرئيسية</a>';
+    d.body.insertBefore(t,d.body.firstChild);
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
+})();
