@@ -1064,5 +1064,17 @@ var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPT
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}
 var busy=false;function run(){if(busy)return;busy=true;try{fix(document.body)}catch(e){}busy=false}
 function go(){new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){m.addedNodes.forEach(fix)})}catch(e){}busy=false}).observe(document.body,{childList:true,subtree:true});run()}if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();</script>
+<style data-sams-light-fix>/* light-mode readability */
+/* SAMS-MIS — light-mode readability fixes (daylight only) */
+html[data-sams-scheme=light] body footer{background:rgba(249,243,227,.94)!important;border-color:rgba(126,140,168,.24)!important}
+html[data-sams-scheme=light] body footer .text-white,html[data-sams-scheme=light] body footer .text-slate-300,html[data-sams-scheme=light] body footer .text-slate-400,html[data-sams-scheme=light] body footer .text-xs,html[data-sams-scheme=light] body footer p,html[data-sams-scheme=light] body footer span{color:#1f232b!important}
+html[data-sams-scheme=light] body footer a{color:#344d82!important}
+html[data-sams-scheme=light] body a.social.pf{color:#344d82!important;background:rgba(84,99,129,.06)!important}
+html[data-sams-scheme=light] body .cyan-badge{color:#1c4f86!important}
+html[data-sams-scheme=light] body .text-cyan-400{color:#1c4f86!important}
+html[data-sams-scheme=light] body #totalScoreDisplay{color:#146c43!important}
+html[data-sams-scheme=light] body .gold-badge{color:#7a5310!important}
+html[data-sams-scheme=light] body .text-slate-400{color:#4a5266!important}
+</style>
 </body>
 </html>
