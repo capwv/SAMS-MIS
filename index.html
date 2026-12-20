@@ -922,7 +922,7 @@ function readSub(){ try{ return JSON.parse(localStorage.getItem(SUBKEY)||'{}'); 
 function writeSub(m){ try{ localStorage.setItem(SUBKEY, JSON.stringify(m)); }catch(e){} }
 function siteMode(){ var v=(window.__samsRead?window.__samsRead():null); var ms=window.__samsModes||['light','mid','dark']; var mq=window.__samsMedia||window.matchMedia('(prefers-color-scheme: dark)'); return (ms.indexOf(v)<0) ? (mq.matches?'dark':'light') : v; }
 window.__samsMode=function(){ return siteMode(); };
-window.samsSubjectSet=function(v){ var ms=window.__samsModes||['light','mid','dark']; if(ms.indexOf(v)<0) return; try{ localStorage.setItem('sams-appearance-v1', v); }catch(e){} apply(v,true); };
+window.samsSubjectSet=function(v){ var ms=window.__samsModes||['light','mid','dark']; if(ms.indexOf(v)<0) return; try{ localStorage.setItem('sams-appearance-v1', v); }catch(e){} if(window.__samsApply) window.__samsApply(v,true); };
 async function openSubject(id, fromHash){
   const s = byId(id); if (!s) return;
   currentSubject = id; if(window.__samsApply) window.__samsApply(window.__samsMode(), false);
