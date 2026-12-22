@@ -762,11 +762,18 @@ html[data-sams-scheme="light"] a:not([class]){background:rgba(226,178,84,.14)!im
     <div id="continueBox" class="hidden mb-6"></div>
 
     <div class="flex items-center gap-3 mb-5 mt-2">
-      <h2 class="sec-title">مواد الترم <span class="sec-count" id="secCount">8</span></h2>
+      <h2 class="sec-title">تخصص نظم معلومات إدارية <span class="sec-count" id="secCount">6</span></h2>
       <span class="sec-line" aria-hidden="true"></span>
     </div>
 
     <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <div id="generalHead" class="flex items-center gap-3 mb-5 mt-8">
+      <h2 class="sec-title">تخصص عام</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+
+    <div id="grid2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
     <div id="empty" class="hidden text-center py-16">
       <div class="empty-ico"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></div>
@@ -865,9 +872,11 @@ function getSite(id){
 function warm(id){ if (byId(id)) getSite(id).catch(()=>{}); }
 $('grid').addEventListener('pointerover', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
 $('grid').addEventListener('focusin', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
+$('grid2').addEventListener('pointerover', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
+$('grid2').addEventListener('focusin', e => { const b = e.target.closest('[data-subj]'); if (b) warm(b.dataset.subj); });
 
-function renderGrid(list){
-  $('grid').innerHTML = list.map((s, i) => `
+function cardHTML(s, i){
+  return `
     <button class="subj-card reveal" data-subj="${s.id}" style="--c:${s.color};--d:${Math.min(i*60,360)}ms" onclick="openSubject('${s.id}')">
       <div class="flex items-center gap-3">
         <div class="subj-icon"><i class="fa-solid ${s.icon}" aria-hidden="true"></i></div>
@@ -880,7 +889,17 @@ function renderGrid(list){
       <p class="card-desc">${s.desc}</p>
       <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
       <div class="card-cta"><span>فتح المادة</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></div>
-    </button>`).join('');
+    </button>`;
+}
+
+function renderGrid(list){
+  $('grid').innerHTML = list.map(cardHTML).join('');
+  const dup = list.length === SUBJECTS.length ? list.filter(s => s.id === 'mis' || s.id === 'law') : [];
+  const g2 = $('grid2'), gh = $('generalHead');
+  if (g2 && gh) {
+    if (dup.length) { g2.innerHTML = dup.map(cardHTML).join(''); g2.classList.remove('hidden'); gh.classList.remove('hidden'); }
+    else { g2.innerHTML = ''; g2.classList.add('hidden'); gh.classList.add('hidden'); }
+  }
   $('empty').classList.toggle('hidden', list.length > 0);
   $('secCount').textContent = list.length;
   observeReveals();
