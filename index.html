@@ -1054,7 +1054,7 @@ function closeSubject(fromHash){
   if (!fromHash && location.hash) history.pushState('', document.title, location.pathname + location.search);
 }
 function route(){ const id = location.hash.replace('#','');
-  if (byId(id)) { selectYear(2); openSubject(id, true); return; }
+  if (byId(id)) { selectYear(2); openSubject(id, true); if (location.hash !== '#' + id) history.replaceState('', document.title, location.pathname + location.search + '#' + id); return; }
   if (id === 'year2') { selectYear(2); return; }
   closeSubject(true); showYears(); }
 
