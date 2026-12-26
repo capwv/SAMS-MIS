@@ -5,112 +5,146 @@
   var DESC = 'المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك 43 مصطلحًا و54 سؤالًا على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.';
   var TAGS = ['قواعد مختصرة','مسألتان محلولتان','43 مصطلح','بنك 54 سؤال','امتحان عشوائي'];
   var BODY = `<style>
-/* ===== المحاسبة المالية 1 — صفحة المذاكرة (تتبع الثيمات الثلاثة) ===== */
+/* ===== المحاسبة المالية 1 — نفس تنسيق صفحة MIS ===== */
 #fcWrap{
-  --fc-surface:#12131a; --fc-surface2:#181a22; --fc-soft:#0d0e13;
-  --fc-line:rgba(58,63,80,.85); --fc-line2:rgba(96,104,128,.5);
-  --fc-ink:#f3f6fb; --fc-mut:#a6b0c6; --fc-acc:#8fb4ff; --fc-acc2:#fbbf24;
-  --fc-ok:#34d399; --fc-bad:#fb7185; --fc-shadow:0 18px 40px -32px rgba(0,0,0,.9);
+  --fc-surface:var(--ui-surface,#12131a);
+  --fc-surface2:var(--ui-surface-2,#181a22);
+  --fc-line:var(--ui-line,rgba(58,63,80,.85));
+  --fc-line2:var(--ui-line-2,rgba(96,104,128,.5));
+  --fc-ink:var(--ui-ink,#f3f6fb);
+  --fc-mut:var(--ui-muted,#a6b0c6);
+  --fc-acc:var(--ui-accent,#8fb4ff);
+  --fc-acc-ink:var(--ui-accent-ink,#06101f);
+  --fc-gold:var(--ui-gold,#fbbf24);
+  --fc-ok:#34d399; --fc-bad:#fb7185;
   font-family:'Cairo',sans-serif; color:var(--fc-ink);
-  max-width:1180px; margin:0 auto; padding:1.1rem .85rem 3.2rem;
+  max-width:1120px; margin:0 auto; padding:0 .75rem 3rem;
 }
-html[data-sams-scheme="light"] #fcWrap{
-  --fc-surface:#fffdf7; --fc-surface2:#f6efdd; --fc-soft:#fbf6ea;
-  --fc-line:rgba(30,32,44,.14); --fc-line2:rgba(30,32,44,.26);
-  --fc-ink:#1d1f27; --fc-mut:#5b6272; --fc-acc:#1f5bd1; --fc-acc2:#8a5e12;
-  --fc-ok:#0f7a5a; --fc-bad:#b4304a; --fc-shadow:0 18px 40px -34px rgba(60,50,20,.55);
-}
-html[data-sams-scheme="mid"] #fcWrap{
-  --fc-surface:#332942; --fc-surface2:#3b3049; --fc-soft:#2c2339;
-  --fc-line:rgba(255,214,184,.20); --fc-line2:rgba(255,214,184,.32);
-  --fc-ink:#fbf2f7; --fc-mut:#c3b1c7; --fc-acc:#ffd6b8; --fc-acc2:#f0955e;
-  --fc-ok:#8ee6c8; --fc-bad:#f7a3b4; --fc-shadow:0 18px 40px -34px rgba(40,20,50,.75);
-}
-html[data-sams-scheme="light"] body{ background:#fbf7ee; }
-html[data-sams-scheme="mid"] body{ background:#2a2135; }
-
 #fcWrap *{ box-sizing:border-box; }
 #fcWrap h1,#fcWrap h2,#fcWrap h3,#fcWrap h4,#fcWrap p,#fcWrap ul,#fcWrap ol,#fcWrap table{ margin:0; }
 #fcWrap ul,#fcWrap ol{ padding-inline-start:1.1rem; }
-#fcWrap a{ color:var(--fc-acc); text-decoration:none; }
+#fcWrap a{ color:inherit; text-decoration:none; }
 
-.fc-hero{ background:linear-gradient(160deg,var(--fc-surface2),var(--fc-surface)); border:1px solid var(--fc-line);
-  border-radius:20px; padding:1.15rem 1.1rem; box-shadow:var(--fc-shadow); }
-.fc-kicker{ font-size:.72rem; font-weight:800; color:var(--fc-acc2); letter-spacing:.2px; margin-bottom:.35rem; }
-.fc-hero h1{ font-size:1.18rem; line-height:1.5; font-weight:900; }
-.fc-hero p{ font-size:.83rem; line-height:1.9; color:var(--fc-mut); margin-top:.5rem; }
-.fc-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.85rem; }
-.fc-chips span{ font-size:.68rem; font-weight:800; color:var(--fc-ink); background:var(--fc-soft);
-  border:1px solid var(--fc-line); border-radius:999px; padding:.3rem .6rem; }
+/* ---------- الترويسة زي MIS ---------- */
+.fc-head{ position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--fc-surface) 94%, transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--fc-line); margin:0 -.75rem 1rem; padding:.6rem .75rem .5rem; }
+.fc-head-in{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; }
+.fc-head-l{ display:flex; align-items:center; gap:.65rem; min-width:0; }
+.fc-head-icon{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; font-size:1rem;
+  background:linear-gradient(135deg,#2563eb,#f59e0b); flex:0 0 auto; }
+.fc-head h1{ font-size:1rem; line-height:1.35; font-weight:900; color:var(--fc-ink); }
+.fc-head p{ font-size:.7rem; font-weight:700; color:var(--fc-gold); margin-top:.1rem; }
+.fc-tabs{ display:flex; align-items:center; gap:.4rem; overflow-x:auto; padding:.15rem 0 .3rem; width:100%; }
+.fc-tabs::-webkit-scrollbar{ height:0; }
+.fc-tabs a{ flex:0 0 auto; display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .7rem; border-radius:12px;
+  border:1px solid var(--fc-line); font-size:.72rem; font-weight:800; color:var(--fc-ink); background:var(--fc-surface2); }
+.fc-tabs a i{ font-size:.68rem; color:var(--fc-gold); }
+.fc-tabs a:first-child{ background:var(--fc-acc); color:var(--fc-acc-ink); border-color:transparent; }
+.fc-tabs a:first-child i{ color:var(--fc-acc-ink); }
 
-.fc-nav{ display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0 0; }
-.fc-nav a{ font-size:.72rem; font-weight:800; border:1px solid var(--fc-line); background:var(--fc-surface);
-  color:var(--fc-ink); border-radius:999px; padding:.42rem .75rem; }
-.fc-nav a:hover{ border-color:var(--fc-acc); color:var(--fc-acc); }
+/* ---------- مقدمة الصفحة ---------- */
+.fc-intro{ background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:16px; padding:1rem;
+  display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.1rem; }
+.fc-intro p{ font-size:.8rem; line-height:1.95; color:var(--fc-ink); }
+.fc-chips{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.fc-chips span{ font-size:.68rem; font-weight:800; color:var(--fc-gold); background:var(--fc-surface2);
+  border:1px solid var(--fc-line); border-radius:999px; padding:.3rem .65rem; }
 
-.fc-sec{ margin-top:1.5rem; }
-.fc-sec > h2{ font-size:1.02rem; font-weight:900; display:flex; align-items:center; gap:.5rem; margin-bottom:.2rem; }
-.fc-sec > h2 .fc-ico{ width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
-  background:var(--fc-surface2); border:1px solid var(--fc-line); color:var(--fc-acc2); font-size:.85rem; }
-.fc-lead{ font-size:.8rem; line-height:1.95; color:var(--fc-mut); margin:.45rem 0 1rem; }
+/* ---------- الأقسام ---------- */
+.fc-sec{ margin-top:1.1rem; }
+.fc-shead{ background:var(--fc-surface); border:1px solid var(--fc-line); border-inline-end:4px solid var(--fc-gold);
+  border-radius:16px; padding:.95rem 1rem; margin-bottom:.75rem; }
+.fc-shead h2{ display:flex; align-items:center; gap:.5rem; font-size:1.02rem; font-weight:900; color:var(--fc-ink); }
+.fc-shead h2 .fc-ico{ width:26px; height:26px; border-radius:9px; display:grid; place-items:center; flex:0 0 auto;
+  background:var(--fc-surface2); border:1px solid var(--fc-line); color:var(--fc-gold); font-size:.78rem; }
+.fc-lead{ font-size:.78rem; line-height:1.9; color:var(--fc-mut); margin-top:.4rem; }
+#fc-bank .fc-shead, #fc-terms .fc-shead{ border-inline-end-color:var(--fc-acc); }
+#fc-exam .fc-shead{ border-inline-end-color:var(--fc-ok); }
 
-.fc-card{ background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:16px;
-  padding:.95rem 1rem; box-shadow:var(--fc-shadow); }
-.fc-card + .fc-card{ margin-top:.8rem; }
-.fc-card h3{ font-size:.92rem; font-weight:900; color:var(--fc-acc2); margin-bottom:.5rem; }
-.fc-card h4{ font-size:.82rem; font-weight:900; margin:.8rem 0 .35rem; }
-.fc-card p{ font-size:.81rem; line-height:1.95; color:var(--fc-ink); }
+/* ---------- الكروت ---------- */
+.fc-card{ background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:16px; padding:1rem; }
+.fc-card + .fc-card{ margin-top:.75rem; }
+.fc-card h3{ font-size:.9rem; font-weight:900; color:var(--fc-ink); margin-bottom:.55rem; }
+.fc-card h4{ font-size:.8rem; font-weight:900; color:var(--fc-ink); margin:.85rem 0 .35rem; }
+.fc-card p{ font-size:.8rem; line-height:1.95; color:var(--fc-ink); }
 .fc-card p + p{ margin-top:.45rem; }
-.fc-card li{ font-size:.8rem; line-height:1.9; margin-bottom:.25rem; }
-
-.fc-grid{ display:grid; gap:.8rem; }
+.fc-card li{ font-size:.79rem; line-height:1.9; margin-bottom:.25rem; }
+.fc-grid{ display:grid; gap:.75rem; }
 @media(min-width:760px){ .fc-grid.two{ grid-template-columns:1fr 1fr; } .fc-grid.three{ grid-template-columns:repeat(3,1fr); } }
 
-.fc-note{ font-size:.76rem; line-height:1.9; color:var(--fc-mut); background:var(--fc-soft);
-  border:1px dashed var(--fc-line2); border-radius:12px; padding:.6rem .75rem; margin-top:.7rem; }
+.fc-note{ font-size:.75rem; line-height:1.9; color:var(--fc-mut); background:var(--fc-surface2);
+  border:1px solid var(--fc-line); border-radius:12px; padding:.6rem .75rem; margin-top:.65rem; }
+.fc-badge{ display:inline-block; font-size:.65rem; font-weight:900; padding:.16rem .5rem; border-radius:8px;
+  border:1px solid var(--fc-line); color:var(--fc-gold); background:var(--fc-surface2); }
 
-.fc-table{ width:100%; border-collapse:collapse; font-size:.78rem; margin:.5rem 0 .2rem; }
-.fc-table th,.fc-table td{ border:1px solid var(--fc-line); padding:.4rem .5rem; text-align:right; line-height:1.7; }
-.fc-table th{ background:var(--fc-surface2); font-weight:900; font-size:.75rem; }
+/* ---------- الجداول زي MIS ---------- */
+.fc-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:.5rem -.15rem 0; }
+.fc-table{ width:100%; border-collapse:collapse; text-align:right; font-size:12.5px; }
+@media(min-width:640px){ .fc-table{ font-size:13px; } }
+.fc-table th,.fc-table td{ padding:.55rem .6rem; border-bottom:1px solid var(--fc-line); line-height:1.7; }
+.fc-table th{ background:var(--fc-surface2); color:var(--fc-gold); font-weight:900; font-size:.74rem; }
+.fc-table tr:last-child td,.fc-table tr:last-child th{ border-bottom:0; }
 .fc-table td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+.fc-table td.tl{ font-weight:800; color:var(--fc-ink); }
 .fc-table tr.tot td{ background:var(--fc-surface2); font-weight:900; }
-.fc-table td.tl{ font-weight:800; }
-.fc-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 
-.fc-step{ border:1px solid var(--fc-line); border-radius:14px; background:var(--fc-soft); padding:.75rem .85rem; margin-top:.7rem; }
-.fc-step > .fc-step-t{ font-size:.79rem; font-weight:900; color:var(--fc-acc); margin-bottom:.35rem; }
-
-details.fc-ans{ margin-top:.75rem; border:1px solid var(--fc-line); border-radius:14px; background:var(--fc-surface2); }
-details.fc-ans > summary{ cursor:pointer; list-style:none; padding:.6rem .85rem; font-size:.78rem; font-weight:900; color:var(--fc-acc2); }
+/* ---------- الفروع اللي بتتفتح ---------- */
+details.fc-ans{ margin-top:.5rem; border:0; background:transparent; }
+details.fc-ans > summary{ cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:.35rem;
+  padding:.3rem .65rem; border-radius:8px; background:var(--fc-surface2); border:1px solid var(--fc-line);
+  font-size:.71rem; font-weight:800; color:var(--fc-ink); }
 details.fc-ans > summary::-webkit-details-marker{ display:none; }
-details.fc-ans > summary::before{ content:"▸"; margin-inline-end:.4rem; display:inline-block; transition:.15s; }
+details.fc-ans > summary::before{ content:"▸"; color:var(--fc-gold); font-size:.7rem; }
 details.fc-ans[open] > summary::before{ transform:rotate(90deg); }
-details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(--fc-line); }
+details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-radius:10px;
+  background:var(--fc-surface2); border-inline-end:4px solid var(--fc-ok); font-size:.78rem; line-height:1.9; }
 
-.fc-q{ display:flex; gap:.55rem; font-size:.81rem; line-height:1.95; padding:.45rem 0; border-bottom:1px dashed var(--fc-line); }
-.fc-q:last-child{ border-bottom:0; }
-.fc-q .n{ font-weight:900; color:var(--fc-acc2); min-width:1.4rem; }
+/* ---------- عناصر بنك الأسئلة ---------- */
+.fc-q{ display:flex; gap:.55rem; align-items:flex-start; padding:.8rem; border:1px solid var(--fc-line);
+  border-radius:14px; background:var(--fc-surface2); margin-top:.6rem; }
+.fc-q:first-child{ margin-top:0; }
+.fc-q .n{ font-weight:900; font-size:.72rem; color:var(--fc-mut); min-width:1.2rem; margin-top:.2rem; }
+.fc-q .fc-body{ flex:1; min-width:0; font-size:.8rem; line-height:1.9; color:var(--fc-ink); }
+.fc-q .fc-body > div:first-child{ font-weight:700; }
+.fc-opts{ display:grid; gap:.2rem; margin:.35rem 0 0; }
+.fc-opts span{ font-size:.77rem; line-height:1.8; color:var(--fc-mut); }
 .fc-term{ font-weight:900; color:var(--fc-ok); }
 
-.fc-badge{ display:inline-block; font-size:.66rem; font-weight:900; padding:.16rem .5rem; border-radius:999px;
-  border:1px solid var(--fc-line2); color:var(--fc-mut); background:var(--fc-soft); }
-.fc-paper{ border:1px solid var(--fc-line2); border-radius:14px; padding:.85rem; background:var(--fc-soft); }
-.fc-paper .fc-ph{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; font-size:.7rem;
+/* ---------- الورقة والخطوات ---------- */
+.fc-paper{ border:1px solid var(--fc-line); border-radius:14px; padding:.85rem; background:var(--fc-surface2); }
+.fc-paper .fc-ph{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; font-size:.68rem;
   font-weight:800; color:var(--fc-mut); border-bottom:1px solid var(--fc-line); padding-bottom:.5rem; margin-bottom:.6rem; }
-
-.fc-btn{ appearance:none; border:1px solid transparent; background:var(--fc-acc); color:#08111f; font:900 .8rem/1 'Cairo',sans-serif;
-  padding:.62rem .95rem; border-radius:12px; cursor:pointer; }
-html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
+.fc-step{ border:1px solid var(--fc-line); border-radius:14px; background:var(--fc-surface2); padding:.8rem; margin-top:.65rem; }
+.fc-step > .fc-step-t{ font-size:.77rem; font-weight:900; color:var(--fc-gold); margin-bottom:.35rem; }
+.fc-btn{ appearance:none; border:1px solid transparent; background:var(--fc-acc); color:var(--fc-acc-ink);
+  font:900 .78rem/1 'Cairo',sans-serif; padding:.6rem .95rem; border-radius:12px; cursor:pointer; }
 .fc-btn:hover{ filter:brightness(1.06); }
-.fc-opts{ display:grid; gap:.25rem; margin:.35rem 0 .1rem; }
-.fc-opts span{ font-size:.79rem; line-height:1.8; color:var(--fc-mut); }
-.fc-q .fc-body{ flex:1; min-width:0; }
 </style>
 <div id="fcWrap" dir="rtl">
 
-<header class="fc-hero">
-  <div class="fc-kicker">محاسبة مالية (1) · الفرقة الأولى · د/ عبد الله</div>
-  <h1>المحاسبة المالية 1 — مذاكرة ومسائل</h1>
+<header class="fc-head">
+  <div class="fc-head-in">
+    <div class="fc-head-l">
+      <div class="fc-head-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+      <div style="min-width:0">
+        <h1>المحاسبة المالية 1 — مذاكرة ومسائل</h1>
+        <p>محاسبة مالية (1) · الفرقة الأولى · د/ عبد الله</p>
+      </div>
+    </div>
+  </div>
+  <nav class="fc-tabs" aria-label="أقسام المادة">
+    <a href="#fc-map"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>المنهج في سطور</span></a>
+    <a href="#fc-rules"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>قاعدة المدين والدائن</span></a>
+    <a href="#fc-p1"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>مسألة 1 محلولة</span></a>
+    <a href="#fc-p2"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>مسألة 2 محلولة</span></a>
+    <a href="#fc-terms"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>بنك المصطلحات</span></a>
+    <a href="#fc-bank"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>بنك الأسئلة</span></a>
+    <a href="#fc-exam"><i class="fa-solid fa-file-pen" aria-hidden="true"></i><span>نموذج امتحان</span></a>
+    <a href="#fc-mistakes"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>أخطاء بتضيع درجات</span></a>
+  </nav>
+</header>
+
+<div class="fc-intro">
   <p>المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك مصطلحات وأسئلة على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.</p>
   <div class="fc-chips">
     <span>المنهج كله</span>
@@ -119,21 +153,10 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
     <span>بنك 54 سؤال</span>
     <span>امتحان عشوائي</span>
   </div>
-</header>
-
-<nav class="fc-nav">
-  <a href="#fc-map">المنهج في سطور</a>
-  <a href="#fc-rules">قاعدة المدين والدائن</a>
-  <a href="#fc-p1">مسألة 1 محلولة</a>
-  <a href="#fc-p2">مسألة 2 محلولة</a>
-  <a href="#fc-terms">بنك المصطلحات</a>
-  <a href="#fc-bank">بنك الأسئلة</a>
-  <a href="#fc-exam">نموذج امتحان</a>
-  <a href="#fc-mistakes">أخطاء بتضيع درجات</a>
-</nav>
+</div>
 <section class="fc-sec" id="fc-map">
-  <h2><span class="fc-ico">1</span> المنهج في سطور — سبعة فصول</h2>
-  <p class="fc-lead">مش ملخص طويل: كل فصل وقواعده اللي بتستخدمها في المسألة أو في تعريف المصطلح. التفاصيل كلها في المسائل اللي تحت.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">1</span> المنهج في سطور — سبعة فصول</h2>
+  <p class="fc-lead">مش ملخص طويل: كل فصل وقواعده اللي بتستخدمها في المسألة أو في تعريف المصطلح. التفاصيل كلها في المسائل اللي تحت.</p></div>
 
   <div class="fc-grid two">
     <div class="fc-card">
@@ -217,8 +240,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
 </section>
 
 <section class="fc-sec" id="fc-rules">
-  <h2><span class="fc-ico">2</span> قاعدة المدين والدائن</h2>
-  <p class="fc-lead">القاعدة دي هي 80٪ من المسألة. لو غلطت فيها، كل القيود بتطلع غلط.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">2</span> قاعدة المدين والدائن</h2>
+  <p class="fc-lead">القاعدة دي هي 80٪ من المسألة. لو غلطت فيها، كل القيود بتطلع غلط.</p></div>
 
   <div class="fc-card">
     <div class="fc-scroll">
@@ -254,8 +277,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
   </div>
 </section>
 <section class="fc-sec" id="fc-p1">
-  <h2><span class="fc-ico">3</span> مسألة 1 محلولة — ميزانية وعمليات</h2>
-  <p class="fc-lead">ميزانية في تاريخ، وبعدها عمليات، والمطلوب القيود والأرصدة والقوائم. جرّب تحلها بنفسك الأول، وبعدين افتح الحل خطوة خطوة.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">3</span> مسألة 1 محلولة — ميزانية وعمليات</h2>
+  <p class="fc-lead">ميزانية في تاريخ، وبعدها عمليات، والمطلوب القيود والأرصدة والقوائم. جرّب تحلها بنفسك الأول، وبعدين افتح الحل خطوة خطوة.</p></div>
 
   <div class="fc-card">
     <h3>نص المسألة</h3>
@@ -424,8 +447,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
   </div>
 </section>
 <section class="fc-sec" id="fc-p2">
-  <h2><span class="fc-ico">4</span> مسألة 2 محلولة — أرصدة وقوائم</h2>
-  <p class="fc-lead">النوع التاني من المسائل اللي بتيجي في الورقة: أرصدة مدينة ودائنة، والمطلوب رأس المال والقوائم. الفرق إن مفيش هنا قيود — بتروح على القوائم مباشرة.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">4</span> مسألة 2 محلولة — أرصدة وقوائم</h2>
+  <p class="fc-lead">النوع التاني من المسائل اللي بتيجي في الورقة: أرصدة مدينة ودائنة، والمطلوب رأس المال والقوائم. الفرق إن مفيش هنا قيود — بتروح على القوائم مباشرة.</p></div>
 
   <div class="fc-card">
     <h3>نص المسألة</h3>
@@ -547,8 +570,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
   </div>
 </section>
 <section class="fc-sec" id="fc-terms">
-  <h2><span class="fc-ico">5</span> بنك المصطلحات العلمية</h2>
-  <p class="fc-lead">عبارات بتطلب المصطلح العلمي على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">5</span> بنك المصطلحات العلمية</h2>
+  <p class="fc-lead">عبارات بتطلب المصطلح العلمي على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة.</p></div>
 
   <div class="fc-card">
     <h3>الفصل الأول · ماهية المحاسبة</h3>
@@ -657,8 +680,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
   </div>
 </section>
 <section class="fc-sec" id="fc-bank">
-  <h2><span class="fc-ico">6</span> بنك الأسئلة</h2>
-  <p class="fc-lead">54 سؤالًا على المنهج كله: صح وغلط بالتعليل، واختيار من متعدد، وأكمل. جرّب تجاوب قبل ما تفتح الإجابة.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">6</span> بنك الأسئلة</h2>
+  <p class="fc-lead">54 سؤالًا على المنهج كله: صح وغلط بالتعليل، واختيار من متعدد، وأكمل. جرّب تجاوب قبل ما تفتح الإجابة.</p></div>
 
   <div class="fc-card">
     <h3>صح وغلط (<span id="fcTfCount">0</span>)</h3>
@@ -677,8 +700,8 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
 </section>
 
 <section class="fc-sec" id="fc-exam">
-  <h2><span class="fc-ico">7</span> نموذج امتحان عشوائي</h2>
-  <p class="fc-lead">كل مرة تدوس «ابدأ ورقة جديدة» الورقة بتتولّد من البنك بأسئلة مختلفة: 6 مصطلحات، و6 صح وغلط، و6 اختياري، و4 أكمل. جاوب في ورقة خارجية، وبعدين افتح الإجابات.</p>
+  <div class="fc-shead"><h2><span class="fc-ico">7</span> نموذج امتحان عشوائي</h2>
+  <p class="fc-lead">كل مرة تدوس «ابدأ ورقة جديدة» الورقة بتتولّد من البنك بأسئلة مختلفة: 6 مصطلحات، و6 صح وغلط، و6 اختياري، و4 أكمل. جاوب في ورقة خارجية، وبعدين افتح الإجابات.</p></div>
 
   <div class="fc-card">
     <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between">
@@ -689,7 +712,7 @@ html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
   </div>
 </section>
 <section class="fc-sec" id="fc-mistakes">
-  <h2><span class="fc-ico">7</span> أخطاء بتضيع درجات</h2>
+  <div class="fc-shead"><h2><span class="fc-ico">7</span> أخطاء بتضيع درجات</h2></div>
   <div class="fc-card">
     <ol>
       <li><strong>الطرف المدين في مكان الدائن.</strong> اكتب المدين أولاً دائمًا، وتأكد من طبيعة الحساب قبل ما تكتب.</li>
