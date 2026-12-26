@@ -1,9 +1,9 @@
-/* المحاسبة المالية 1 — صفحة المذاكرة بشكل ورقة الميد
+/* المحاسبة المالية 1 — صفحة المذاكرة (منهج + مسائل + بنك أسئلة + امتحان عشوائي)
    يشتغل مع صفحة SAMS-MIS: يستبدل محتوى مادة finacc1 داخل الـiframe،
    ويظبط وصف كارت المادة. مفيش أي تغيير في باقي الموقع. */
 (function(){
-  var DESC = 'المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة على شكل ورقة الميد: قيود اليومية والترحيل وميزان المراجعة والمتاجرة والأرباح والخسائر والمركز المالي، وبنك 43 مصطلحًا بشكل السؤال الأول، ومحاكاة امتحان بنفس الشكل بأرقام جديدة.';
-  var TAGS = ['قواعد مختصرة','مسألتان محلولتان','43 مصطلح','محاكاة بشكل الميد'];
+  var DESC = 'المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك 43 مصطلحًا و54 سؤالًا على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.';
+  var TAGS = ['قواعد مختصرة','مسألتان محلولتان','43 مصطلح','بنك 54 سؤال','امتحان عشوائي'];
   var BODY = `<style>
 /* ===== المحاسبة المالية 1 — صفحة المذاكرة (تتبع الثيمات الثلاثة) ===== */
 #fcWrap{
@@ -97,73 +97,42 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
 .fc-paper{ border:1px solid var(--fc-line2); border-radius:14px; padding:.85rem; background:var(--fc-soft); }
 .fc-paper .fc-ph{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; font-size:.7rem;
   font-weight:800; color:var(--fc-mut); border-bottom:1px solid var(--fc-line); padding-bottom:.5rem; margin-bottom:.6rem; }
+
+.fc-btn{ appearance:none; border:1px solid transparent; background:var(--fc-acc); color:#08111f; font:900 .8rem/1 'Cairo',sans-serif;
+  padding:.62rem .95rem; border-radius:12px; cursor:pointer; }
+html[data-sams-scheme="mid"] .fc-btn{ color:#2a2135; }
+.fc-btn:hover{ filter:brightness(1.06); }
+.fc-opts{ display:grid; gap:.25rem; margin:.35rem 0 .1rem; }
+.fc-opts span{ font-size:.79rem; line-height:1.8; color:var(--fc-mut); }
+.fc-q .fc-body{ flex:1; min-width:0; }
 </style>
 <div id="fcWrap" dir="rtl">
 
 <header class="fc-hero">
   <div class="fc-kicker">محاسبة مالية (1) · الفرقة الأولى · د/ عبد الله</div>
-  <h1>المحاسبة المالية 1 — مذاكرة على شكل الامتحان</h1>
-  <p>الصفحة دي مبنية على ورقة الميد اللي معانا: سؤال مصطلحات، ومسألة ميزانية وعمليات. المنهج كله على فصول الكتاب السبعة، والمسائل محلولة بالخطوات، وفي الآخر محاكاة امتحان بنفس الشكل وأرقام جديدة.</p>
+  <h1>المحاسبة المالية 1 — مذاكرة ومسائل</h1>
+  <p>المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك مصطلحات وأسئلة على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.</p>
   <div class="fc-chips">
-    <span>ساعة واحدة</span>
-    <span>الورقة صفحتان</span>
-    <span>سؤال مصطلحات</span>
-    <span>مسألة كبيرة</span>
-    <span>الفاينل على المنهج كله</span>
+    <span>المنهج كله</span>
+    <span>مسألتان محلولتان</span>
+    <span>43 مصطلح</span>
+    <span>بنك 54 سؤال</span>
+    <span>امتحان عشوائي</span>
   </div>
 </header>
 
 <nav class="fc-nav">
-  <a href="#fc-shape">شكل الورقة</a>
   <a href="#fc-map">المنهج في سطور</a>
   <a href="#fc-rules">قاعدة المدين والدائن</a>
   <a href="#fc-p1">مسألة 1 محلولة</a>
   <a href="#fc-p2">مسألة 2 محلولة</a>
   <a href="#fc-terms">بنك المصطلحات</a>
-  <a href="#fc-mock">محاكاة امتحان</a>
+  <a href="#fc-bank">بنك الأسئلة</a>
+  <a href="#fc-exam">نموذج امتحان</a>
   <a href="#fc-mistakes">أخطاء بتضيع درجات</a>
 </nav>
-
-<section class="fc-sec" id="fc-shape">
-  <h2><span class="fc-ico">1</span> شكل الورقة اللي جاية</h2>
-  <p class="fc-lead">ده اللي شفناه في ورقة الميد بالحرف، والفاينل بنفس الشكل — الأسئلة مختلفة والمنهج كله.</p>
-
-  <div class="fc-card">
-    <div class="fc-paper">
-      <div class="fc-ph">
-        <span>وزارة التعليم العالي · أكاديمية السادات للعلوم الإدارية</span>
-        <span>كلية العلوم الإدارية — فرع أسيوط</span>
-      </div>
-      <div class="fc-ph">
-        <span>المادة: محاسبة مالية (1) — الفرقة الأولى</span>
-        <span>الزمن: ساعة · الامتحان: صفحتان</span>
-      </div>
-      <p><strong>السؤال الأول:</strong> اكتب المصطلح العلمي الذي تشير إليه كل عبارة من العبارات الآتية. — ست عبارات، كل عبارة تعريف لاصطلاح من اصطلاحات المقرر.</p>
-      <p style="margin-top:.5rem"><strong>السؤال الثاني:</strong> بيانات ميزانية عمومية في تاريخ معين (أصول وخصوم ومجموع متساوي)، وبعدها قائمة عمليات نفذتها المنشأة، والمطلوب إثباتها وتصوير أثرها على الحسابات والقوائم.</p>
-    </div>
-    <div class="fc-note">
-      يعني إيه عمليًا؟ <strong>ثلث الدرجة تقريبًا مصطلحات</strong> بتتحفظ بصيغتها، و<strong>الباقي مسألة واحدة كبيرة</strong> بتتحل بالترتيب: قيود اليومية ← الترحيل ← ميزان المراجعة ← المتاجرة والأرباح والخسائر ← المركز المالي. اللي بيتمرن على الترتيب ده بيكسب وقت الساعة كلها.
-    </div>
-  </div>
-
-  <div class="fc-card">
-    <h3>إزاي توزّع الساعة</h3>
-    <div class="fc-scroll">
-      <table class="fc-table">
-        <tr><th>الخطوة</th><th>الوقت</th><th>اللي تعمله</th></tr>
-        <tr><td class="tl">السؤال الأول</td><td class="num">10 دقايق</td><td>اكتب المصطلح بأسمه العلمي كامل، ومتشرحش — المطلوب اسم المصطلح.</td></tr>
-        <tr><td class="tl">تحليل العمليات</td><td class="num">10 دقايق</td><td>جانب كل عملية: الحساب المدين والحساب الدائن والمبلغ. متكتبش القيود بخط حلو دلوقتي.</td></tr>
-        <tr><td class="tl">قيود اليومية</td><td class="num">15 دقيقة</td><td>قيد لكل عملية، شرح مختصر، والطرف المدين الأول.</td></tr>
-        <tr><td class="tl">ميزان المراجعة</td><td class="num">10 دقايق</td><td>أرصدة الحسابات من القيود مباشرة، وتتأكد إن المجموعين متساويين.</td></tr>
-        <tr><td class="tl">المتاجرة والأرباح والخسائر</td><td class="num">10 دقايق</td><td>بضاعة أول المدة + المشتريات − بضاعة آخر المدة = تكلفة المبيعات.</td></tr>
-        <tr><td class="tl">المركز المالي</td><td class="num">5 دقايق</td><td>الأصول في جانب والخصوم + رأس المال النهائي في الجانب التاني، والمجموع لازم يتساوى.</td></tr>
-      </table>
-    </div>
-    <div class="fc-note">لو الوقت ضاق: سيب القيود مكتوبة كاملة وميزان المراجعة، وباقي القوائم اكتب فيها الأرقام اللي عندك — الدرجات بتتوزع على الخطوات مش على آخر سطر.</div>
-  </div>
-</section>
 <section class="fc-sec" id="fc-map">
-  <h2><span class="fc-ico">2</span> المنهج في سطور — سبعة فصول</h2>
+  <h2><span class="fc-ico">1</span> المنهج في سطور — سبعة فصول</h2>
   <p class="fc-lead">مش ملخص طويل: كل فصل وقواعده اللي بتستخدمها في المسألة أو في تعريف المصطلح. التفاصيل كلها في المسائل اللي تحت.</p>
 
   <div class="fc-grid two">
@@ -248,7 +217,7 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
 </section>
 
 <section class="fc-sec" id="fc-rules">
-  <h2><span class="fc-ico">3</span> قاعدة المدين والدائن</h2>
+  <h2><span class="fc-ico">2</span> قاعدة المدين والدائن</h2>
   <p class="fc-lead">القاعدة دي هي 80٪ من المسألة. لو غلطت فيها، كل القيود بتطلع غلط.</p>
 
   <div class="fc-card">
@@ -285,8 +254,8 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
   </div>
 </section>
 <section class="fc-sec" id="fc-p1">
-  <h2><span class="fc-ico">4</span> مسألة 1 محلولة — بنفس شكل سؤال الميد</h2>
-  <p class="fc-lead">ميزانية في تاريخ، وبعدها عمليات. جرّب تحلها بنفسك الأول، وبعدين افتح الحل خطوة خطوة.</p>
+  <h2><span class="fc-ico">3</span> مسألة 1 محلولة — ميزانية وعمليات</h2>
+  <p class="fc-lead">ميزانية في تاريخ، وبعدها عمليات، والمطلوب القيود والأرصدة والقوائم. جرّب تحلها بنفسك الأول، وبعدين افتح الحل خطوة خطوة.</p>
 
   <div class="fc-card">
     <h3>نص المسألة</h3>
@@ -455,7 +424,7 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
   </div>
 </section>
 <section class="fc-sec" id="fc-p2">
-  <h2><span class="fc-ico">5</span> مسألة 2 محلولة — أرصدة وقوائم</h2>
+  <h2><span class="fc-ico">4</span> مسألة 2 محلولة — أرصدة وقوائم</h2>
   <p class="fc-lead">النوع التاني من المسائل اللي بتيجي في الورقة: أرصدة مدينة ودائنة، والمطلوب رأس المال والقوائم. الفرق إن مفيش هنا قيود — بتروح على القوائم مباشرة.</p>
 
   <div class="fc-card">
@@ -578,8 +547,8 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
   </div>
 </section>
 <section class="fc-sec" id="fc-terms">
-  <h2><span class="fc-ico">6</span> بنك المصطلحات — شكل السؤال الأول</h2>
-  <p class="fc-lead">السؤال الأول في الورقة بيجيب ست عبارات ويطلب المصطلح العلمي. دي عبارات بنفس الأسلوب على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة.</p>
+  <h2><span class="fc-ico">5</span> بنك المصطلحات العلمية</h2>
+  <p class="fc-lead">عبارات بتطلب المصطلح العلمي على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة.</p>
 
   <div class="fc-card">
     <h3>الفصل الأول · ماهية المحاسبة</h3>
@@ -687,153 +656,40 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
       <div class="fc-ans-body"><p><span class="fc-term">قيود الإقفال</span> (الحسابات الختامية).</p></div></details>
   </div>
 </section>
-<section class="fc-sec" id="fc-mock">
-  <h2><span class="fc-ico">7</span> محاكاة امتحان — بنفس شكل الورقة</h2>
-  <p class="fc-lead">ورقة كاملة بنفس توزيع الميد: سؤال مصطلحات، وسؤال مسألة ميزانية وعمليات. حل الورقة في ساعة، وبعدين افتح الحل وصحح لنفسك.</p>
+<section class="fc-sec" id="fc-bank">
+  <h2><span class="fc-ico">6</span> بنك الأسئلة</h2>
+  <p class="fc-lead">54 سؤالًا على المنهج كله: صح وغلط بالتعليل، واختيار من متعدد، وأكمل. جرّب تجاوب قبل ما تفتح الإجابة.</p>
 
   <div class="fc-card">
-    <div class="fc-paper">
-      <div class="fc-ph">
-        <span>محاسبة مالية (1) — الفرقة الأولى</span>
-        <span>الزمن: ساعة · صفحتان</span>
-      </div>
+    <h3>صح وغلط (<span id="fcTfCount">0</span>)</h3>
+    <div id="fcTfWrap"></div>
+  </div>
 
-      <h4 style="margin-top:.2rem">السؤال الأول: اكتب المصطلح العلمي الذي تشير إليه كل عبارة من العبارات الآتية.</h4>
-      <ol style="margin-top:.35rem">
-        <li>قائمة تُعد في نهاية الفترة المالية وتبين نتيجة الأعمال من ربح أو خسارة.</li>
-        <li>الحساب الذي تُقيد فيه العمليات أول مرة بترتيب حدوثها الزمني.</li>
-        <li>النقص التدريجي في قيمة الأصل الثابت نتيجة الاستخدام والتقادم.</li>
-        <li>مبدأ يقضي بتقدير الخسائر المحتملة والاحتياط لها دون اعتبار الأرباح المحتملة.</li>
-        <li>مبالغ تحملتها المنشأة عن الفترة ولم تُدفع بعد.</li>
-        <li>الفرق بين مجموع الجانب المدين ومجموع الجانب الدائن في الحساب.</li>
-      </ol>
+  <div class="fc-card">
+    <h3>اختيار من متعدد (<span id="fcMcqCount">0</span>)</h3>
+    <div id="fcMcqWrap"></div>
+  </div>
 
-      <h4>السؤال الثاني: في 1 / 1 / 2027 كانت بيانات الميزانية العمومية لأحد المشروعات التجارية كالآتي:</h4>
-      <div class="fc-grid two" style="margin-top:.4rem">
-        <div class="fc-scroll">
-          <table class="fc-table">
-            <tr><th colspan="2">الأصول</th></tr>
-            <tr><td>مباني</td><td class="num">150000</td></tr>
-            <tr><td>أثاث</td><td class="num">40000</td></tr>
-            <tr><td>بضاعة</td><td class="num">30000</td></tr>
-            <tr><td>عملاء</td><td class="num">25000</td></tr>
-            <tr><td>نقدية بالخزينة</td><td class="num">15000</td></tr>
-            <tr class="tot"><td>الإجمالي</td><td class="num">260000</td></tr>
-          </table>
-        </div>
-        <div class="fc-scroll">
-          <table class="fc-table">
-            <tr><th colspan="2">الخصوم</th></tr>
-            <tr><td>رأس المال</td><td class="num">180000</td></tr>
-            <tr><td>دائنون</td><td class="num">50000</td></tr>
-            <tr><td>قرض البنك</td><td class="num">30000</td></tr>
-            <tr class="tot"><td>الإجمالي</td><td class="num">260000</td></tr>
-          </table>
-        </div>
-      </div>
-      <p style="margin-top:.6rem"><strong>وقد نفذت المنشأة العمليات الآتية:</strong></p>
-      <ol>
-        <li>شراء بضاعة على الحساب بمبلغ 20000 جنيه.</li>
-        <li>بيع بضاعة بمبلغ 40000 جنيه، تحصيل 30000 نقدًا والباقي على الحساب.</li>
-        <li>سداد 25000 جنيه للدائنين نقدًا.</li>
-        <li>مسحوبات صاحب المشروع 5000 جنيه نقدًا.</li>
-        <li>سداد إيجار المكان 4000 جنيه نقدًا.</li>
-        <li>تحصيل 15000 جنيه من العملاء.</li>
-      </ol>
-      <p>وبضاعة آخر المدة 25000 جنيه.</p>
-      <p><strong>المطلوب:</strong> 1) قيود اليومية. 2) أرصدة الحسابات وميزان المراجعة. 3) حساب المتاجرة والأرباح والخسائر. 4) الميزانية العمومية.</p>
-    </div>
-
-    <details class="fc-ans">
-      <summary>اعرض حل المحاكاة</summary>
-      <div class="fc-ans-body">
-
-        <div class="fc-step">
-          <div class="fc-step-t">حل السؤال الأول</div>
-          <ol>
-            <li><span class="fc-term">قائمة الدخل</span> (حساب الأرباح والخسائر).</li>
-            <li><span class="fc-term">دفتر اليومية</span>.</li>
-            <li><span class="fc-term">الإهلاك</span>.</li>
-            <li><span class="fc-term">مبدأ الحيطة والحذر</span>.</li>
-            <li><span class="fc-term">المصروفات المستحقة</span>.</li>
-            <li><span class="fc-term">الرصيد</span>.</li>
-          </ol>
-        </div>
-
-        <div class="fc-step">
-          <div class="fc-step-t">حل السؤال الثاني · القيود</div>
-          <div class="fc-scroll">
-            <table class="fc-table">
-              <tr><th>#</th><th>القيد</th><th>مدين</th><th>دائن</th></tr>
-              <tr><td>1</td><td>من ح / المشتريات — إلى ح / الدائنون</td><td class="num">20000</td><td class="num">20000</td></tr>
-              <tr><td>2</td><td>من ح / الخزينة وح / العملاء — إلى ح / المبيعات</td><td class="num">30000<br>10000</td><td class="num">40000</td></tr>
-              <tr><td>3</td><td>من ح / الدائنون — إلى ح / الخزينة</td><td class="num">25000</td><td class="num">25000</td></tr>
-              <tr><td>4</td><td>من ح / المسحوبات — إلى ح / الخزينة</td><td class="num">5000</td><td class="num">5000</td></tr>
-              <tr><td>5</td><td>من ح / الإيجار — إلى ح / الخزينة</td><td class="num">4000</td><td class="num">4000</td></tr>
-              <tr><td>6</td><td>من ح / الخزينة — إلى ح / العملاء</td><td class="num">15000</td><td class="num">15000</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="fc-step">
-          <div class="fc-step-t">حل السؤال الثاني · الأرصدة وميزان المراجعة</div>
-          <div class="fc-scroll">
-            <table class="fc-table">
-              <tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr>
-              <tr><td>الخزينة (15000 + 30000 − 25000 − 5000 − 4000 + 15000)</td><td class="num">26000</td><td class="num">—</td></tr>
-              <tr><td>المباني</td><td class="num">150000</td><td class="num">—</td></tr>
-              <tr><td>الأثاث</td><td class="num">40000</td><td class="num">—</td></tr>
-              <tr><td>بضاعة أول المدة</td><td class="num">30000</td><td class="num">—</td></tr>
-              <tr><td>المشتريات</td><td class="num">20000</td><td class="num">—</td></tr>
-              <tr><td>العملاء (25000 + 10000 − 15000)</td><td class="num">20000</td><td class="num">—</td></tr>
-              <tr><td>المسحوبات</td><td class="num">5000</td><td class="num">—</td></tr>
-              <tr><td>الإيجار</td><td class="num">4000</td><td class="num">—</td></tr>
-              <tr><td>الدائنون (50000 + 20000 − 25000)</td><td class="num">—</td><td class="num">45000</td></tr>
-              <tr><td>قرض البنك</td><td class="num">—</td><td class="num">30000</td></tr>
-              <tr><td>رأس المال</td><td class="num">—</td><td class="num">180000</td></tr>
-              <tr><td>المبيعات</td><td class="num">—</td><td class="num">40000</td></tr>
-              <tr class="tot"><td>الإجمالي</td><td class="num">295000</td><td class="num">295000</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="fc-step">
-          <div class="fc-step-t">حل السؤال الثاني · المتاجرة والأرباح والخسائر</div>
-          <div class="fc-scroll">
-            <table class="fc-table">
-              <tr><th>المتاجرة</th><th>جنيه</th></tr>
-              <tr><td>المبيعات</td><td class="num">40000</td></tr>
-              <tr><td>يُطرح: تكلفة المبيعات (30000 + 20000 − 25000)</td><td class="num">(25000)</td></tr>
-              <tr class="tot"><td>مجمل الربح</td><td class="num">15000</td></tr>
-              <tr><td>يُطرح: الإيجار</td><td class="num">(4000)</td></tr>
-              <tr class="tot"><td>صافي الربح</td><td class="num">11000</td></tr>
-            </table>
-          </div>
-          <div class="fc-note">رأس المال النهائي = 180000 − 5000 + 11000 = <strong>186000</strong>.</div>
-        </div>
-
-        <div class="fc-step">
-          <div class="fc-step-t">حل السؤال الثاني · الميزانية العمومية</div>
-          <div class="fc-scroll">
-            <table class="fc-table">
-              <tr><th colspan="2">الأصول</th><th colspan="2">الخصوم</th></tr>
-              <tr><td>مباني</td><td class="num">150000</td><td>دائنون</td><td class="num">45000</td></tr>
-              <tr><td>أثاث</td><td class="num">40000</td><td>قرض البنك</td><td class="num">30000</td></tr>
-              <tr><td>بضاعة آخر المدة</td><td class="num">25000</td><td>رأس المال</td><td class="num">186000</td></tr>
-              <tr><td>عملاء</td><td class="num">20000</td><td>—</td><td class="num">—</td></tr>
-              <tr><td>نقدية بالخزينة</td><td class="num">26000</td><td>—</td><td class="num">—</td></tr>
-              <tr class="tot"><td>الإجمالي</td><td class="num">261000</td><td>الإجمالي</td><td class="num">261000</td></tr>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </details>
+  <div class="fc-card">
+    <h3>أكمل (<span id="fcFillCount">0</span>)</h3>
+    <div id="fcFillWrap"></div>
   </div>
 </section>
 
+<section class="fc-sec" id="fc-exam">
+  <h2><span class="fc-ico">7</span> نموذج امتحان عشوائي</h2>
+  <p class="fc-lead">كل مرة تدوس «ابدأ ورقة جديدة» الورقة بتتولّد من البنك بأسئلة مختلفة: 6 مصطلحات، و6 صح وغلط، و6 اختياري، و4 أكمل. جاوب في ورقة خارجية، وبعدين افتح الإجابات.</p>
+
+  <div class="fc-card">
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between">
+      <button type="button" id="fcNewPaper" class="fc-btn">ابدأ ورقة جديدة</button>
+      <span class="fc-badge" id="fcPaperMeta">لسه ما بدأتش ورقة</span>
+    </div>
+    <div id="fcPaper" style="margin-top:.85rem"></div>
+  </div>
+</section>
 <section class="fc-sec" id="fc-mistakes">
-  <h2><span class="fc-ico">8</span> أخطاء بتضيع درجات</h2>
+  <h2><span class="fc-ico">7</span> أخطاء بتضيع درجات</h2>
   <div class="fc-card">
     <ol>
       <li><strong>الطرف المدين في مكان الدائن.</strong> اكتب المدين أولاً دائمًا، وتأكد من طبيعة الحساب قبل ما تكتب.</li>
@@ -856,6 +712,127 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
 </div>
 `;
 
+  var BANK = {
+   tf: [
+    ["الأصول هي الموارد الاقتصادية التي تمتلكها المنشأة ومن المتوقع أن تحقق منافع في المستقبل.","صح",""],
+    ["المصروفات هي المبالغ المدفوعة نقدًا فقط.","خطأ","المصروف هو ما تتحمله المنشأة عن الفترة سواء دفعته أو لم تدفعه."],
+    ["فرض الشخصية المعنوية يعني أن للمنشأة ذمة مالية مستقلة عن ذمة أصحابها.","صح",""],
+    ["الخصم التجاري يُسجل في حساب مستقل في دفتر اليومية.","خطأ","يُخصم من قيمة الفاتورة ويُسجل صافي القيمة."],
+    ["ميزان المراجعة يكشف كل الأخطاء المحاسبية.","خطأ","لا يكشف إغفال عملية، ولا خطأ متساويًا في الطرفين، ولا ترحيلًا لحساب خطأ."],
+    ["المسحوبات تُقلل من رأس المال.","صح",""],
+    ["الطرف المدين يُكتب أولًا في القيد.","صح","عرف محاسبي متبع."],
+    ["بضاعة آخر المدة تُضاف إلى المشتريات في حساب المتاجرة.","خطأ","تُطرح من تكلفة المبيعات وتظهر في الأصول."],
+    ["مبدأ الحيطة والحذر يعني الاحتياط للخسائر المحتملة وعدم الاعتراف بالأرباح المحتملة.","صح",""],
+    ["القرض من البنك يُعد من أصول المنشأة.","خطأ","التزام يُسدد لاحقًا."],
+    ["الإيراد لا يتحقق إلا بالتحصيل النقدي.","خطأ","يتحقق بالبيع أو تقديم الخدمة ولو لم تُحصل القيمة."],
+    ["الإهلاك مصروف يُحمّل على الفترة ويُطرح من قيمة الأصل الثابت.","صح",""],
+    ["أوراق الدفع تُعد من خصوم المنشأة.","صح",""],
+    ["المصروفات المقدمة تظهر في جانب الأصول.","صح",""],
+    ["الخصم المسموح به يُعد إيرادًا للمنشأة.","خطأ","مصروف، والخصم المكتسب هو الإيراد."],
+    ["قاعدة الاستحقاق تقضي بمقابلة إيرادات الفترة بمصروفاتها بصرف النظر عن التحصيل أو السداد.","صح",""],
+    ["رأس المال النهائي = رأس المال الأول + صافي الربح − المسحوبات + أي مبالغ دفعها صاحب المشروع.","صح",""],
+    ["الشيك ورقة تجارية تُحرر على بنك وتُعد أمرًا بالدفع.","صح",""],
+    ["ترصيد الحساب يعني إقفاله نهائيًا.","خطأ","الترصيد إظهار الفرق بين الجانبين، والإقفال يكون للحسابات الاسمية في نهاية الفترة."],
+    ["الميزانية تعبر عن المركز المالي خلال فترة طويلة.","خطأ","تعبر عن لحظة أو تاريخ معين."],
+    ["مبدأ الثبات يعني استخدام نفس الطرق والسياسات المحاسبية من فترة لأخرى.","صح",""],
+    ["تسجيل عملية في الطرف الصحيح مرتين لا يكشفه ميزان المراجعة.","صح",""],
+    ["الحسابات الاسمية تُقفل في حساب المتاجرة والأرباح والخسائر.","صح",""],
+    ["شراء بضاعة بالأجل يزيد الخصوم.","صح",""]
+   ],
+   mcq: [
+    ["أي مما يلي يُعد أصلًا غير ملموس؟",["المباني","الشهرة","البضاعة","النقدية بالخزينة"],1,"الشهرة وبراءات الاختراع أصول غير ملموسة."],
+    ["الفرض الذي يفترض استمرار المنشأة في نشاطها في المستقبل المنظور هو:",["فرض الاستمرارية","فرض القياس النقدي","فرض الشخصية المعنوية","مبدأ الثبات"],0,""],
+    ["المسحوبات تُسجل في:",["حساب جارٍ مدين يُقلل رأس المال","حساب مصروف في الأرباح والخسائر","حساب إيراد","جانب الخصوم"],0,"المسحوبات تُطرح من رأس المال."],
+    ["أي خطأ لا يكشفه ميزان المراجعة؟",["خطأ في طرف واحد","مبلغ مختلف في الطرفين","إغفال عملية بالكامل","ترحيل مبلغ بالخطأ"],2,""],
+    ["عند سداد دائن نقدًا يكون القيد:",["مدين الدائنون / دائن الخزينة","مدين الخزينة / دائن الدائنون","مدين المشتريات / دائن الدائنون","مدين رأس المال / دائن الخزينة"],0,""],
+    ["الخصم النقدي يُمنح مقابل:",["الشراء بكميات كبيرة","السداد في المدة المتفق عليها","رد البضاعة","الشراء نقدًا فقط"],1,""],
+    ["بضاعة آخر المدة تظهر في:",["المشتريات","الأصول وتُطرح من تكلفة المبيعات","المصروفات","الخصوم"],1,""],
+    ["الإهلاك يظهر في:",["الميزانية فقط","الأرباح والخسائر مصروفًا ويُطرح من الأصل","حساب المتاجرة","حساب رأس المال"],1,""],
+    ["خدمة قدمتها المنشأة ولم تحصل قيمتها تُعد:",["إيرادًا مستحقًا","مصروفًا مستحقًا","إيرادًا مقدمًا","مسحوبات"],0,"حق للمنشأة يظهر في الأصول."],
+    ["تكلفة المبيعات =",["بضاعة أول المدة + المشتريات − مردودات المشتريات − بضاعة آخر المدة","بضاعة أول المدة + المشتريات + بضاعة آخر المدة","المبيعات − المصروفات","المشتريات فقط"],0,""],
+    ["مجمل الربح =",["صافي المبيعات − تكلفة المبيعات","المبيعات − المصروفات الإدارية","تكلفة المبيعات − المبيعات","الأصول − الخصوم"],0,""],
+    ["الحساب الذي يزيد بالجانب الدائن:",["المبيعات","المشتريات","الخزينة","الأجور"],0,""],
+    ["المبدأ الذي يمنع المبالغة في الأرباح هو:",["مبدأ الحيطة والحذر","مبدأ الإفصاح","مبدأ التكلفة الفعلية","مبدأ الأهمية النسبية"],0,""],
+    ["تحصيل مبلغ من عميل يؤثر على:",["الخزينة تزيد والعملاء تقل","المبيعات تزيد","رأس المال يزيد","الدائنون تقل"],0,""],
+    ["المصروفات المستحقة تظهر في:",["الأصول","الخصوم","حساب المتاجرة","حساب المسحوبات"],1,""],
+    ["نظرية القيد المزدوج تقوم على:",["طرفين متساويين مدين ودائن","طرف واحد لكل عملية","قيد العملية مرة واحدة","تسجيل العمليات النقدية فقط"],0,""],
+    ["رأس المال في الميزانية يساوي:",["رأس المال الأول − المسحوبات + صافي الربح","رأس المال الأول + المسحوبات","الأصول + الخصوم","صافي الربح فقط"],0,""],
+    ["الخصم المسموح به يُعد:",["مصروفًا","إيرادًا","أصلًا","خصمًا من رأس المال"],0,""]
+   ],
+   fill: [
+    ["الأصول = الخصوم + ........","رأس المال"],
+    ["الفرق بين الجانب المدين والجانب الدائن في الحساب يسمى ........","الرصيد"],
+    ["مبدأ ........ يقضي بتقدير الخسائر المحتملة دون الأرباح المحتملة.","الحيطة والحذر"],
+    ["نقل القيود من اليومية إلى الحسابات المختصة يسمى ........","الترحيل"],
+    ["........ مبالغ تحملتها المنشأة عن الفترة ولم تُدفع بعد.","المصروفات المستحقة"],
+    ["تُقيد العمليات أولًا في ........ ثم تُرحّل إلى الأستاذ.","دفتر اليومية"],
+    ["مجموع الأرصدة المدينة يساوي مجموع الأرصدة الدائنة في ........","ميزان المراجعة"],
+    ["........ أموال يسحبها صاحب المنشأة لأغراضه الشخصية.","المسحوبات"],
+    ["النقص التدريجي في قيمة الأصل الثابت يسمى ........","الإهلاك"],
+    ["الخصم الذي يُخصم من الفاتورة قبل القيد هو ........","الخصم التجاري"],
+    ["الحسابات الاسمية تُقفل في حساب ........","المتاجرة والأرباح والخسائر"],
+    ["الزيادة في حقوق أصحاب المنشأة الناتجة عن مزاولة النشاط تسمى ........","الربح"]
+   ]
+  };
+
+  function L(k){ return ['أ','ب','ج','د'][k]; }
+  function qCard(i,q,answer,why){
+    return '<div class="fc-q"><span class="n">' + (i+1) + '</span><div class="fc-body"><div>' + q + '</div>' +
+      '<details class="fc-ans"><summary>الإجابة</summary><div class="fc-ans-body"><p><span class="fc-term">' + answer + '</span>' +
+      (why ? ' — ' + why : '') + '</p></div></details></div></div>';
+  }
+  function mcqCard(i,q,opts,ci,why){
+    var o = '<div class="fc-opts">' + opts.map(function(t,k){ return '<span>' + L(k) + ') ' + t + '</span>'; }).join('') + '</div>';
+    return '<div class="fc-q"><span class="n">' + (i+1) + '</span><div class="fc-body"><div>' + q + '</div>' + o +
+      '<details class="fc-ans"><summary>الإجابة</summary><div class="fc-ans-body"><p><span class="fc-term">' + L(ci) + ') ' + opts[ci] + '</span>' +
+      (why ? ' — ' + why : '') + '</p></div></details></div></div>';
+  }
+  function pick(arr,n){
+    var c = arr.slice(), out = [];
+    while (n-- > 0 && c.length) out.push(c.splice(Math.floor(Math.random()*c.length),1)[0]);
+    return out;
+  }
+  function termsOf(d){
+    return [].map.call(d.querySelectorAll('#fc-terms details'), function(el){
+      var s = el.querySelector('summary'), b = el.querySelector('.fc-ans-body');
+      var q = (s ? s.textContent : '').replace(/^[\s\d\)\.\-–]+/,'').trim();
+      var a = (b ? b.textContent : '').trim();
+      return [q, a];
+    }).filter(function(x){ return x[0] && x[1]; });
+  }
+  function newPaper(d){
+    var terms = termsOf(d);
+    var T = pick(terms,6), TF = pick(BANK.tf,6), MC = pick(BANK.mcq,6), FL = pick(BANK.fill,4);
+    var h = '<div class="fc-paper"><div class="fc-ph"><span>نموذج امتحان — محاسبة مالية (1)</span><span>الفرقة الأولى</span></div>';
+    h += '<h4>السؤال الأول: اكتب المصطلح العلمي الذي تشير إليه كل عبارة.</h4><ol>' + T.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol>';
+    h += '<h4>السؤال الثاني: صح أو خطأ.</h4><ol>' + TF.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol>';
+    h += '<h4>السؤال الثالث: اختر الإجابة الصحيحة.</h4><ol>' + MC.map(function(x){
+      return '<li>' + x[0] + '<div class="fc-opts">' + x[1].map(function(t,k){ return '<span>' + L(k) + ') ' + t + '</span>'; }).join('') + '</div></li>';
+    }).join('') + '</ol>';
+    h += '<h4>السؤال الرابع: أكمل.</h4><ol>' + FL.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol></div>';
+    var key = '<h4>السؤال الأول</h4><ol>' + T.map(function(x){ return '<li>' + x[1] + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الثاني</h4><ol>' + TF.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span>' + (x[2] ? ' — ' + x[2] : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الثالث</h4><ol>' + MC.map(function(x){ return '<li><span class="fc-term">' + L(x[2]) + ') ' + x[1][x[2]] + '</span>' + (x[3] ? ' — ' + x[3] : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الرابع</h4><ol>' + FL.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span></li>'; }).join('') + '</ol>';
+    h += '<details class="fc-ans"><summary>اعرض إجابات الورقة</summary><div class="fc-ans-body">' + key + '</div></details>';
+    d.getElementById('fcPaper').innerHTML = h;
+    d.getElementById('fcPaperMeta').textContent = 'ورقة جديدة · ' + (T.length + TF.length + MC.length + FL.length) + ' سؤال';
+  }
+  function wire(d){
+    var T = d.getElementById('fcTfWrap'), M = d.getElementById('fcMcqWrap'), F = d.getElementById('fcFillWrap');
+    if (!T || !M || !F || T.getAttribute('data-ready') === '1') return;
+    T.setAttribute('data-ready','1');
+    T.innerHTML = BANK.tf.map(function(x,i){ return qCard(i,x[0],x[1],x[2]); }).join('');
+    M.innerHTML = BANK.mcq.map(function(x,i){ return mcqCard(i,x[0],x[1],x[2],x[3]); }).join('');
+    F.innerHTML = BANK.fill.map(function(x,i){ return qCard(i,x[0],x[1],''); }).join('');
+    d.getElementById('fcTfCount').textContent = BANK.tf.length;
+    d.getElementById('fcMcqCount').textContent = BANK.mcq.length;
+    d.getElementById('fcFillCount').textContent = BANK.fill.length;
+    var btn = d.getElementById('fcNewPaper');
+    if (btn) btn.onclick = function(){ newPaper(d); };
+    newPaper(d);
+  }
+
   function mount(f){
     var d;
     try { d = f.contentDocument; } catch(e) { return; }
@@ -869,6 +846,7 @@ details.fc-ans > .fc-ans-body{ padding:0 .85rem .8rem; border-top:1px solid var(
       else d.body.insertAdjacentHTML('afterbegin', BODY);
     }
     d.documentElement.dataset.samsFinacc1 = '1';
+    wire(d);
   }
 
   function patchCard(){
