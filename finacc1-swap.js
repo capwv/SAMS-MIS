@@ -39,8 +39,8 @@
 .fc-tabs a{ flex:0 0 auto; display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .7rem; border-radius:12px;
   border:1px solid var(--fc-line); font-size:.72rem; font-weight:800; color:var(--fc-ink); background:var(--fc-surface2); }
 .fc-tabs a i{ font-size:.68rem; color:var(--fc-gold); }
-.fc-tabs a:first-child{ background:var(--fc-acc); color:var(--fc-acc-ink); border-color:transparent; }
-.fc-tabs a:first-child i{ color:var(--fc-acc-ink); }
+.fc-tabs a.fc-tab-active{ background:var(--fc-acc); color:var(--fc-acc-ink); border-color:transparent; }
+.fc-tabs a.fc-tab-active i{ color:var(--fc-acc-ink); }
 
 /* ---------- مقدمة الصفحة ---------- */
 .fc-intro{ background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:16px; padding:1rem;
@@ -52,14 +52,14 @@
 
 /* ---------- الأقسام ---------- */
 .fc-sec{ margin-top:1.1rem; }
-.fc-shead{ background:var(--fc-surface); border:1px solid var(--fc-line); border-inline-end:4px solid var(--fc-gold);
+.fc-shead{ background:var(--fc-surface); border:1px solid var(--fc-line); border-inline-start:4px solid var(--fc-gold);
   border-radius:16px; padding:.95rem 1rem; margin-bottom:.75rem; }
 .fc-shead h2{ display:flex; align-items:center; gap:.5rem; font-size:1.02rem; font-weight:900; color:var(--fc-ink); }
 .fc-shead h2 .fc-ico{ width:26px; height:26px; border-radius:9px; display:grid; place-items:center; flex:0 0 auto;
   background:var(--fc-surface2); border:1px solid var(--fc-line); color:var(--fc-gold); font-size:.78rem; }
 .fc-lead{ font-size:.78rem; line-height:1.9; color:var(--fc-mut); margin-top:.4rem; }
-#fc-bank .fc-shead, #fc-terms .fc-shead{ border-inline-end-color:var(--fc-acc); }
-#fc-exam .fc-shead{ border-inline-end-color:var(--fc-ok); }
+#fc-bank .fc-shead, #fc-terms .fc-shead{ border-inline-start-color:var(--fc-acc); }
+#fc-exam .fc-shead{ border-inline-start-color:var(--fc-ok); }
 
 /* ---------- الكروت ---------- */
 .fc-card{ background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:16px; padding:1rem; }
@@ -99,7 +99,7 @@ details.fc-ans > summary::-webkit-details-marker{ display:none; }
 details.fc-ans > summary::before{ content:"▸"; color:var(--fc-gold); font-size:.7rem; }
 details.fc-ans[open] > summary::before{ transform:rotate(90deg); }
 details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-radius:10px;
-  background:var(--fc-surface2); border-inline-end:4px solid var(--fc-ok); font-size:.78rem; line-height:1.9; }
+  background:var(--fc-surface2); border-inline-start:4px solid var(--fc-ok); font-size:.78rem; line-height:1.9; }
 
 /* ---------- عناصر بنك الأسئلة ---------- */
 .fc-q{ display:flex; gap:.55rem; align-items:flex-start; padding:.8rem; border:1px solid var(--fc-line);
@@ -858,6 +858,24 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
     newPaper(d);
   }
 
+  function wireTabs(d){
+    var tabs = [].slice.call(d.querySelectorAll('.fc-tabs a'));
+    var secs = [].slice.call(d.querySelectorAll('#fcWrap section.fc-sec'));
+    if (!tabs.length || !secs.length) return;
+    function show(id){
+      for (var i = 0; i < secs.length; i++) secs[i].style.display = (secs[i].id === id) ? '' : 'none';
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('fc-tab-active', tabs[j].getAttribute('href') === '#' + id);
+      d.documentElement.scrollTop = 0; d.body.scrollTop = 0;
+    }
+    tabs.forEach(function(a){
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        show((a.getAttribute('href') || '').replace('#',''));
+      });
+    });
+    show(secs[0].id);
+  }
+
   function mount(f){
     var d;
     try { d = f.contentDocument; } catch(e) { return; }
@@ -872,6 +890,7 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
     }
     d.documentElement.dataset.samsFinacc1 = '1';
     wire(d);
+    wireTabs(d);
   }
 
   function patchCard(){
