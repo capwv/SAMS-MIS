@@ -18,7 +18,7 @@
   --fc-gold:var(--ui-gold,#fbbf24);
   --fc-ok:#34d399; --fc-bad:#fb7185;
   font-family:'Cairo',sans-serif; color:var(--fc-ink);
-  max-width:1120px; margin:0 auto; padding:0 .75rem 3rem;
+  max-width:1120px; width:100%; min-width:0; margin:0 auto; padding:0 .75rem 3rem; overflow-x:clip;
 }
 #fcWrap *{ box-sizing:border-box; }
 #fcWrap h1,#fcWrap h2,#fcWrap h3,#fcWrap h4,#fcWrap p,#fcWrap ul,#fcWrap ol,#fcWrap table{ margin:0; }
@@ -28,13 +28,13 @@
 /* ---------- الترويسة زي MIS ---------- */
 .fc-head{ position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--fc-surface) 94%, transparent);
   backdrop-filter:blur(12px); border-bottom:1px solid var(--fc-line); margin:0 -.75rem 1rem; padding:.6rem .75rem .5rem; }
-.fc-head-in{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; }
+.fc-head-in{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; min-width:0; }
 .fc-head-l{ display:flex; align-items:center; gap:.65rem; min-width:0; }
 .fc-head-icon{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; font-size:1rem;
   background:linear-gradient(135deg,#2563eb,#f59e0b); flex:0 0 auto; }
 .fc-head h1{ font-size:1rem; line-height:1.35; font-weight:900; color:var(--fc-ink); }
 .fc-head p{ font-size:.7rem; font-weight:700; color:var(--fc-gold); margin-top:.1rem; }
-.fc-tabs{ display:flex; align-items:center; gap:.4rem; overflow-x:auto; padding:.15rem 0 .3rem; width:100%; }
+.fc-tabs{ display:flex; align-items:center; gap:.4rem; overflow-x:auto; padding:.15rem 0 .3rem; width:100%; min-width:0; max-width:100%; }
 .fc-tabs::-webkit-scrollbar{ height:0; }
 .fc-tabs a{ flex:0 0 auto; display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .7rem; border-radius:12px;
   border:1px solid var(--fc-line); font-size:.72rem; font-weight:800; color:var(--fc-ink); background:var(--fc-surface2); }
@@ -69,7 +69,9 @@
 .fc-card p{ font-size:.8rem; line-height:1.95; color:var(--fc-ink); }
 .fc-card p + p{ margin-top:.45rem; }
 .fc-card li{ font-size:.79rem; line-height:1.9; margin-bottom:.25rem; }
-.fc-grid{ display:grid; gap:.75rem; }
+.fc-grid{ display:grid; gap:.75rem; min-width:0; }
+.fc-grid > *{ min-width:0; }
+.fc-card,.fc-shead,.fc-intro,.fc-sec{ min-width:0; }
 @media(min-width:760px){ .fc-grid.two{ grid-template-columns:1fr 1fr; } .fc-grid.three{ grid-template-columns:repeat(3,1fr); } }
 
 .fc-note{ font-size:.75rem; line-height:1.9; color:var(--fc-mut); background:var(--fc-surface2);
