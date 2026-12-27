@@ -721,7 +721,7 @@ html[data-sams-scheme="light"] .cta,html[data-sams-scheme="light"] .cta-mini,htm
 html[data-sams-scheme="light"] .cta *,html[data-sams-scheme="light"] .cta-mini *,html[data-sams-scheme="light"] .lvl-go *,html[data-sams-scheme="light"] button[class*=cta] *{color:#FFFDF7!important}
 html[data-sams-scheme="mid"] a:not([class]){background:rgba(240,149,94,.10)!important}
 html[data-sams-scheme="light"] a:not([class]){background:rgba(226,178,84,.14)!important}
-</style><link rel="stylesheet" href="../sams-ui.css" data-sams-ui>
+</style>
 <style>
 #yearsWrap .year-card{width:100%;text-align:right}
 #yearsWrap .year-card.is-soon{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
@@ -745,7 +745,7 @@ html[data-sams-scheme="light"] a:not([class]){background:rgba(226,178,84,.14)!im
         </div>
       </div>
       <a class="ghost-btn team-link" href="https://infinity-team-1-iua.github.io/IUA-SAMS/" target="_blank" rel="noopener">
-        <i class="fa-solid fa-users" aria-hidden="true"></i><span dir="ltr">Our Community</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+        <i class="fa-solid fa-users" aria-hidden="true"></i><span>أسرة IUA</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
       </a>
     </div>
   </nav>
@@ -841,7 +841,7 @@ html[data-sams-scheme="light"] a:not([class]){background:rgba(226,178,84,.14)!im
       <div id="viewerTitle" class="font-extrabold text-white text-sm md:text-base truncate"></div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <a class="ghost-btn !h-[38px] !px-3" href="https://infinity-team-1-iua.github.io/IUA-SAMS/" target="_blank" rel="noopener" title="Our Community" aria-label="Our Community"><i class="fa-solid fa-users"></i><span class="hidden sm:inline text-xs" dir="ltr">Community</span></a>
+      <a class="ghost-btn !h-[38px] !px-3" href="https://infinity-team-1-iua.github.io/IUA-SAMS/" target="_blank" rel="noopener" title="أسرة IUA" aria-label="أسرة IUA"><i class="fa-solid fa-users"></i><span class="hidden sm:inline text-xs">أسرة IUA</span></a>
     </div>
   </div>
   <div class="relative flex-1 flex flex-col min-h-0">
@@ -955,10 +955,10 @@ function renderGrid(list){
 
 /* ---------- السنوات ---------- */
 const YEARS = [
-  { n:1, ready:true,  tag:'Ready', desc:'مواد الفرقة الأولى: ملخصات وأسئلة ومحاكاة امتحان.' },
-  { n:2, ready:true,  tag:'Ready', desc:'ملخصات وأسئلة مواد سنة تانية: تخصص نظم معلومات إدارية وتخصص عام.' },
-  { n:3, ready:false, tag:'Soon',  desc:'مواد الفرقة التالتة — بنجهزها.' },
-  { n:4, ready:false, tag:'Soon',  desc:'مواد الفرقة الرابعة — بنجهزها.' }
+  { n:1, ready:true,  tag:'جاهزة', desc:'مواد الفرقة الأولى: ملخصات وأسئلة ومحاكاة امتحان.' },
+  { n:2, ready:true,  tag:'جاهزة', desc:'ملخصات وأسئلة مواد سنة تانية: تخصص نظم معلومات إدارية وتخصص عام.' },
+  { n:3, ready:false, tag:'قريبًا',  desc:'مواد الفرقة التالتة — بنجهزها.' },
+  { n:4, ready:false, tag:'قريبًا',  desc:'مواد الفرقة الرابعة — بنجهزها.' }
 ];
 function yearCard(y){
   return `<button type="button" class="subj-card reveal year-card${y.ready ? '' : ' is-soon'}" style="--c:${y.ready ? '#60a5fa' : '#8e9bb2'}" ${y.ready ? `onclick="selectYear(${y.n})"` : 'disabled aria-disabled="true"'}>
@@ -1009,7 +1009,7 @@ function renderContinue(){
         <div class="subj-icon !w-11 !h-11 !rounded-xl !text-lg" style="--c:${s.color}"><i class="fa-solid ${s.icon}" aria-hidden="true"></i></div>
         <div class="min-w-0">
           <div class="text-xs font-bold" style="color:var(--brand2)">كمّل من حيث وقفت</div>
-          <div class="font-extrabold text-white truncate">آخر مادة فتحتها: ${s.title}</div>
+          <div class="font-extrabold text-white leading-snug">آخر مادة فتحتها: ${s.title}</div>
         </div>
       </div>
       <span class="play-btn"><i class="fa-solid fa-play" aria-hidden="true"></i> متابعة</span>
