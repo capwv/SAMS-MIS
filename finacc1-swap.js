@@ -883,10 +883,12 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
     if (d.documentElement.dataset.samsFinacc1 === '1') return;
     if (!d.getElementById('fcWrap')) {
       var pill = d.getElementById('samsSubjPill');
+      if (pill && pill.parentNode) pill.parentNode.removeChild(pill);
       var kids = Array.prototype.slice.call(d.body.children);
-      for (var i = 0; i < kids.length; i++) { if (kids[i] !== pill) kids[i].remove(); }
-      if (pill) pill.insertAdjacentHTML('beforebegin', BODY);
-      else d.body.insertAdjacentHTML('afterbegin', BODY);
+      for (var i = 0; i < kids.length; i++) { kids[i].remove(); }
+      try { d.body.insertAdjacentHTML('afterbegin', BODY); } catch(e) {}
+      if (!d.getElementById('fcWrap')) return;
+      if (pill) d.body.appendChild(pill);
     }
     d.documentElement.dataset.samsFinacc1 = '1';
     wire(d);
