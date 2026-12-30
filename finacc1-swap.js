@@ -2,8 +2,8 @@
    يشتغل مع صفحة SAMS-MIS: يستبدل محتوى مادة finacc1 داخل الـiframe،
    ويظبط وصف كارت المادة. مفيش أي تغيير في باقي الموقع. */
 (function(){
-  var DESC = 'المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك 43 مصطلحًا و54 سؤالًا على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.';
-  var TAGS = ['قواعد مختصرة','مسألتان محلولتان','43 مصطلح','بنك 54 سؤال','امتحان عشوائي'];
+  var DESC = 'المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك 43 مصطلحًا كل واحد منهم بسؤال اختيار من متعدد، و54 سؤالًا على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.';
+  var TAGS = ['قواعد مختصرة','مسألتان محلولتان','43 مصطلح بسؤاله','بنك 97 سؤال','امتحان عشوائي'];
   var BODY = `<style>
 /* ===== المحاسبة المالية 1 — نفس تنسيق صفحة MIS ===== */
 #fcWrap{
@@ -147,12 +147,12 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
 </header>
 
 <div class="fc-intro">
-  <p>المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك مصطلحات وأسئلة على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.</p>
+  <p>المنهج كامل على فصول الكتاب السبعة بقواعد مختصرة، ومسألتان محلولتان بخطوات الحل كاملة، وبنك 43 مصطلحًا كل واحد منهم بيتدرّب عليه كسؤال اختيار من متعدد، وبنك أسئلة على المنهج كله، ونموذج امتحان بيتولّد عشوائي من البنك في كل مرة.</p>
   <div class="fc-chips">
     <span>المنهج كله</span>
     <span>مسألتان محلولتان</span>
-    <span>43 مصطلح</span>
-    <span>بنك 54 سؤال</span>
+    <span>43 مصطلح بسؤاله</span>
+    <span>بنك 97 سؤال</span>
     <span>امتحان عشوائي</span>
   </div>
 </div>
@@ -573,7 +573,7 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
 </section>
 <section class="fc-sec" id="fc-terms">
   <div class="fc-shead"><h2><span class="fc-ico">5</span> بنك المصطلحات العلمية</h2>
-  <p class="fc-lead">عبارات بتطلب المصطلح العلمي على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة.</p></div>
+  <p class="fc-lead">عبارات بتطلب المصطلح العلمي على المنهج كله: اقرأ العبارة، قول المصطلح في سرك، وبعدين افتح الإجابة. وكل مصطلح هنا ليه سؤال اختيار من متعدد في بنك الأسئلة، وبييجي كده في ورقة الامتحان كمان.</p></div>
 
   <div class="fc-card">
     <h3>الفصل الأول · ماهية المحاسبة</h3>
@@ -683,7 +683,13 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
 </section>
 <section class="fc-sec" id="fc-bank">
   <div class="fc-shead"><h2><span class="fc-ico">6</span> بنك الأسئلة</h2>
-  <p class="fc-lead">54 سؤالًا على المنهج كله: صح وغلط بالتعليل، واختيار من متعدد، وأكمل. جرّب تجاوب قبل ما تفتح الإجابة.</p></div>
+  <p class="fc-lead">97 سؤالًا على المنهج كله: 43 سؤال مصطلحات (بتقرأ التعريف وتختار المصطلح)، و24 صح وغلط بالتعليل، و18 اختيار من متعدد، و12 أكمل. جرّب تجاوب قبل ما تفتح الإجابة.</p></div>
+
+  <div class="fc-card">
+    <h3>المصطلحات كأسئلة — اختر المصطلح (<span id="fcTermCount">0</span>)</h3>
+    <p class="fc-lead">كل سؤال فيهم تعريف من بنك المصطلحات، وبتختار المصطلح العلمي الصح من أربع اختيارات. ده الشكل اللي بييجي بيه المصطلح في الامتحان، والاختيارات بتتغيّر كل مرة تفتح الصفحة.</p>
+    <div id="fcTermWrap"></div>
+  </div>
 
   <div class="fc-card">
     <h3>صح وغلط (<span id="fcTfCount">0</span>)</h3>
@@ -703,7 +709,7 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
 
 <section class="fc-sec" id="fc-exam">
   <div class="fc-shead"><h2><span class="fc-ico">7</span> نموذج امتحان عشوائي</h2>
-  <p class="fc-lead">كل مرة تدوس «ابدأ ورقة جديدة» الورقة بتتولّد من البنك بأسئلة مختلفة: 6 مصطلحات، و6 صح وغلط، و6 اختياري، و4 أكمل. جاوب في ورقة خارجية، وبعدين افتح الإجابات.</p></div>
+  <p class="fc-lead">كل مرة تدوس «ابدأ ورقة جديدة» الورقة بتتولّد من البنك بأسئلة مختلفة: 6 مصطلحات تكتبها، و6 أسئلة تختار فيها المصطلح الصح، و6 صح وغلط، و6 اختياري، و4 أكمل. جاوب في ورقة خارجية، وبعدين افتح الإجابات.</p></div>
 
   <div class="fc-card">
     <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between">
@@ -817,36 +823,67 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
     while (n-- > 0 && c.length) out.push(c.splice(Math.floor(Math.random()*c.length),1)[0]);
     return out;
   }
-  function termsOf(d){
+  var TERM_CLASH = {
+    'قاعدة الاستحقاق': ['مبدأ مقابلة الإيرادات بالمصروفات'],
+    'مبدأ مقابلة الإيرادات بالمصروفات': ['قاعدة الاستحقاق']
+  };
+  function termItems(d){
     return [].map.call(d.querySelectorAll('#fc-terms details'), function(el){
       var s = el.querySelector('summary'), b = el.querySelector('.fc-ans-body');
-      var q = (s ? s.textContent : '').replace(/^[\s\d\)\.\-–]+/,'').trim();
-      var a = (b ? b.textContent : '').trim();
-      return [q, a];
-    }).filter(function(x){ return x[0] && x[1]; });
+      var def = (s ? s.textContent : '').replace(/^[\s\d\)\.\-–]+/,'').trim();
+      var nm = b ? b.querySelector('.fc-term') : null;
+      var name = nm ? nm.textContent.trim() : '';
+      var note = (b ? b.textContent : '').replace(name,'').replace(/^[\s—\-–:\.\(]+/,'').replace(/[\)\.\s]+$/,'').trim();
+      if (!/[\u0621-\u064A0-9A-Za-z]/.test(note)) note = '';
+      return { def:def, name:name, note:note };
+    }).filter(function(x){ return x.def && x.name; });
+  }
+  function termMcq(d, n, skip){
+    var all = termItems(d);
+    if (skip && skip.length) all = all.filter(function(o){ return skip.indexOf(o.name) === -1; });
+    var use = (n && n < all.length) ? pick(all, n) : all;
+    return use.map(function(it){
+      var bad = TERM_CLASH[it.name] || [];
+      var others = all.filter(function(o){ return o.name !== it.name && bad.indexOf(o.name) === -1; });
+      var opts = pick(others, 3).map(function(o){ return o.name; });
+      var ci = Math.floor(Math.random() * (opts.length + 1));
+      opts.splice(ci, 0, it.name);
+      return [it.def, opts, ci, it.note];
+    });
   }
   function newPaper(d){
-    var terms = termsOf(d);
-    var T = pick(terms,6), TF = pick(BANK.tf,6), MC = pick(BANK.mcq,6), FL = pick(BANK.fill,4);
+    var T = pick(termItems(d),6), TF = pick(BANK.tf,6), MC = pick(BANK.mcq,6), FL = pick(BANK.fill,4);
+    var TMC = termMcq(d, 6, T.map(function(x){ return x.name; }));
     var h = '<div class="fc-paper"><div class="fc-ph"><span>نموذج امتحان — محاسبة مالية (1)</span><span>الفرقة الأولى</span></div>';
-    h += '<h4>السؤال الأول: اكتب المصطلح العلمي الذي تشير إليه كل عبارة.</h4><ol>' + T.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol>';
-    h += '<h4>السؤال الثاني: صح أو خطأ.</h4><ol>' + TF.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol>';
-    h += '<h4>السؤال الثالث: اختر الإجابة الصحيحة.</h4><ol>' + MC.map(function(x){
+    h += '<h4>السؤال الأول: اكتب المصطلح العلمي الذي تشير إليه كل عبارة.</h4><ol>' + T.map(function(x){ return '<li>' + x.def + '</li>'; }).join('') + '</ol>';
+    h += '<h4>السؤال الثاني: اختر المصطلح العلمي الصحيح لكل تعريف.</h4><ol>' + TMC.map(function(x){
       return '<li>' + x[0] + '<div class="fc-opts">' + x[1].map(function(t,k){ return '<span>' + L(k) + ') ' + t + '</span>'; }).join('') + '</div></li>';
     }).join('') + '</ol>';
-    h += '<h4>السؤال الرابع: أكمل.</h4><ol>' + FL.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol></div>';
-    var key = '<h4>السؤال الأول</h4><ol>' + T.map(function(x){ return '<li>' + x[1] + '</li>'; }).join('') + '</ol>' +
-      '<h4>السؤال الثاني</h4><ol>' + TF.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span>' + (x[2] ? ' — ' + x[2] : '') + '</li>'; }).join('') + '</ol>' +
-      '<h4>السؤال الثالث</h4><ol>' + MC.map(function(x){ return '<li><span class="fc-term">' + L(x[2]) + ') ' + x[1][x[2]] + '</span>' + (x[3] ? ' — ' + x[3] : '') + '</li>'; }).join('') + '</ol>' +
-      '<h4>السؤال الرابع</h4><ol>' + FL.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span></li>'; }).join('') + '</ol>';
+    h += '<h4>السؤال الثالث: صح أو خطأ.</h4><ol>' + TF.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol>';
+    h += '<h4>السؤال الرابع: اختر الإجابة الصحيحة.</h4><ol>' + MC.map(function(x){
+      return '<li>' + x[0] + '<div class="fc-opts">' + x[1].map(function(t,k){ return '<span>' + L(k) + ') ' + t + '</span>'; }).join('') + '</div></li>';
+    }).join('') + '</ol>';
+    h += '<h4>السؤال الخامس: أكمل.</h4><ol>' + FL.map(function(x){ return '<li>' + x[0] + '</li>'; }).join('') + '</ol></div>';
+    var key = '<h4>السؤال الأول</h4><ol>' + T.map(function(x){ return '<li><span class="fc-term">' + x.name + '</span>' + (x.note ? ' — ' + x.note : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الثاني</h4><ol>' + TMC.map(function(x){ return '<li><span class="fc-term">' + L(x[2]) + ') ' + x[1][x[2]] + '</span>' + (x[3] ? ' — ' + x[3] : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الثالث</h4><ol>' + TF.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span>' + (x[2] ? ' — ' + x[2] : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الرابع</h4><ol>' + MC.map(function(x){ return '<li><span class="fc-term">' + L(x[2]) + ') ' + x[1][x[2]] + '</span>' + (x[3] ? ' — ' + x[3] : '') + '</li>'; }).join('') + '</ol>' +
+      '<h4>السؤال الخامس</h4><ol>' + FL.map(function(x){ return '<li><span class="fc-term">' + x[1] + '</span></li>'; }).join('') + '</ol>';
     h += '<details class="fc-ans"><summary>اعرض إجابات الورقة</summary><div class="fc-ans-body">' + key + '</div></details>';
     d.getElementById('fcPaper').innerHTML = h;
-    d.getElementById('fcPaperMeta').textContent = 'ورقة جديدة · ' + (T.length + TF.length + MC.length + FL.length) + ' سؤال';
+    d.getElementById('fcPaperMeta').textContent = 'ورقة جديدة · ' + (T.length + TMC.length + TF.length + MC.length + FL.length) + ' سؤال';
   }
   function wire(d){
     var T = d.getElementById('fcTfWrap'), M = d.getElementById('fcMcqWrap'), F = d.getElementById('fcFillWrap');
     if (!T || !M || !F || T.getAttribute('data-ready') === '1') return;
     T.setAttribute('data-ready','1');
+    var TM = d.getElementById('fcTermWrap');
+    if (TM) {
+      var TQ = termMcq(d);
+      TM.innerHTML = TQ.map(function(x,i){ return mcqCard(i,x[0],x[1],x[2],x[3]); }).join('');
+      var tc = d.getElementById('fcTermCount');
+      if (tc) tc.textContent = TQ.length;
+    }
     T.innerHTML = BANK.tf.map(function(x,i){ return qCard(i,x[0],x[1],x[2]); }).join('');
     M.innerHTML = BANK.mcq.map(function(x,i){ return mcqCard(i,x[0],x[1],x[2],x[3]); }).join('');
     F.innerHTML = BANK.fill.map(function(x,i){ return qCard(i,x[0],x[1],''); }).join('');
@@ -924,3 +961,4 @@ details.fc-ans > .fc-ans-body{ margin-top:.55rem; padding:.6rem .75rem; border-r
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook, {once:true});
   else hook();
 })();
+
