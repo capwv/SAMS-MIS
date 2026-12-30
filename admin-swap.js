@@ -18,13 +18,26 @@
     }
   }
 
-  function refreshFrame(){
+  var tries = 0;
+  function frameReady(){
     try {
       var f = document.getElementById('frame');
       if (!f || f.dataset.id !== 'admin') return;
+      var d = f.contentDocument;
+      if (d && d.getElementById('bankTermCount')) return;
+      if (tries >= 3) return;
+      tries++;
       f.dataset.id = '';
       if (typeof window.openSubject === 'function') window.openSubject('admin', true);
     } catch(e){}
+  }
+  function watchFrame(){
+    var f = document.getElementById('frame');
+    if (f && !f.getAttribute('data-aps-hook')){
+      f.setAttribute('data-aps-hook', '1');
+      f.addEventListener('load', function(){ setTimeout(frameReady, 30); });
+    }
+    setTimeout(frameReady, 30);
   }
 
   function install(){
@@ -37,7 +50,7 @@
       return orig.apply(this, arguments);
     };
     patchCard();
-    refreshFrame();
+    watchFrame();
     var grids = [document.getElementById('grid'), document.getElementById('grid2')];
     if (window.MutationObserver){
       var mo = new MutationObserver(function(){ patchCard(); });
@@ -48,5 +61,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once:true});
   else install();
   // لو الصفحة فتحت على اللينك المباشر قبل ما السكربت يشتغل
-  window.addEventListener('load', function(){ install(); });
+  window.addEventListener('load', function(){ install(); try{ watchFrame(); }catch(e){} });
 })();
